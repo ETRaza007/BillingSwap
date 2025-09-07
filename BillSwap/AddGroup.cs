@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -14,7 +15,7 @@ namespace BillSwap
 {
     public partial class AddGroup : Form
     {
-        DBConnect Rinn = new DBConnect();
+        SqlConnection Rinn = new SqlConnection(ConfigurationManager.ConnectionStrings["MyConStr"].ConnectionString);
         public AddGroup()
         {
             InitializeComponent();
@@ -23,7 +24,7 @@ namespace BillSwap
         private void Addcategory_Load(object sender, EventArgs e)
         {
 
-          
+
             GroupIdlbl.Visible = false;
             BindCategory();
             dataGroup.Columns["GroupId"].Visible = false;
@@ -37,7 +38,7 @@ namespace BillSwap
 
         private void Clearup()
         {
-            
+
             txtcode.Text = string.Empty;
             txtgrp.Text = string.Empty;
             btnsave.Text = "Save";
@@ -51,11 +52,11 @@ namespace BillSwap
         {
             try
             {
-                SqlCommand cmd = new SqlCommand("Select  ROW_NUMBER() over (order by GroupId) as [S.No],GroupId,GroupName as Name,GroupCode as Code,CGST as [CGST (%)],SGST as [SGST (%)],CESS as [CESS (%)],IGST as [IGST (%)],CAST(sts as int) As Status from tblGroup", Rinn.GetCon());
+                Rinn.Open();
+                SqlCommand cmd = new SqlCommand("Select  ROW_NUMBER() over (order by GroupId) as [S.No],GroupId,GroupName as Name,GroupCode as Code,CGST as [CGST (%)],SGST as [SGST (%)],CESS as [CESS (%)],IGST as [IGST (%)],CAST(sts as int) As Status from tblGroup Order by GroupId DESC", Rinn);
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
                 DataTable dt = new DataTable();
                 da.Fill(dt);
-                Rinn.OpenCon();
                 dataGroup.DataSource = dt;
 
                 ttgroup.Text = "Total Groups(s) : " + dt.Rows.Count.ToString();
@@ -68,7 +69,6 @@ namespace BillSwap
                     btnEdit.UseColumnTextForButtonValue = true;
                     dataGroup.Columns.Add(btnEdit);
                 }
-
                 if (dataGroup.Columns["Delete"] == null)
                 {
                     DataGridViewButtonColumn btnDelete = new DataGridViewButtonColumn();
@@ -78,6 +78,7 @@ namespace BillSwap
                     btnDelete.UseColumnTextForButtonValue = true;
                     dataGroup.Columns.Add(btnDelete);
                 }
+                Rinn.Close();
             }
             catch (Exception Ex)
             {
@@ -108,8 +109,8 @@ namespace BillSwap
             {
                 if (DialogResult.Yes == MessageBox.Show("Do you want to Delete ??", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question))
                 {
-                    SqlCommand cmd = new SqlCommand("Update tblGroup Set sts=0 where GroupId ='" + GroupIdlbl.Text + "'", Rinn.GetCon());
-                    Rinn.OpenCon();
+                    Rinn.Open();
+                    SqlCommand cmd = new SqlCommand("Update tblGroup Set sts=0 where GroupId ='" + GroupIdlbl.Text + "'", Rinn);
                     int i = cmd.ExecuteNonQuery();
                     if (i > 0)
                     {
@@ -157,8 +158,8 @@ namespace BillSwap
                     else
                     {
 
-                        SqlCommand cmd = new SqlCommand("Select GroupName from tblGroup where GroupName='" + txtgrp.Text.Trim() + "'", Rinn.GetCon());
-                        Rinn.OpenCon();
+                        Rinn.Open();
+                        SqlCommand cmd = new SqlCommand("Select GroupName from tblGroup where GroupName='" + txtgrp.Text.Trim() + "'", Rinn);
                         var result = cmd.ExecuteScalar();
                         if (result != null)
                         {
@@ -167,22 +168,22 @@ namespace BillSwap
                         }
                         else
                         {
-                            cmd = new SqlCommand("Insert into tblGroup (GroupName,GroupCode,CGST,SGST,CESS,IGST,CreatedBy,ModifierDate) Values ('" + txtgrp.Text.Trim() + "','" + txtcode.Text.Trim() + "','" + txtcgst.Text.Trim() + "','" + txtsgst.Text.Trim() + "','" + txtcess.Text.Trim() + "','" + txtigst.Text.Trim() + "','Owner',Null)", Rinn.GetCon());
+                            cmd = new SqlCommand("Insert into tblGroup (GroupName,GroupCode,CGST,SGST,CESS,IGST,CreatedBy,ModifierDate) Values ('" + txtgrp.Text.Trim() + "','" + txtcode.Text.Trim() + "','" + txtcgst.Text.Trim() + "','" + txtsgst.Text.Trim() + "','" + txtcess.Text.Trim() + "','" + txtigst.Text.Trim() + "','Owner',Null)", Rinn);
                             int i = cmd.ExecuteNonQuery();
                             if (i > 0)
                             {
                                 MessageBox.Show("Category Inserted Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                                 Clearup();
-                                BindCategory();
+                                
                             }
                             else
                             {
                                 MessageBox.Show("Something went Wrong", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
                             }
-
-
                         }
+                        Rinn.Close();
+                        BindCategory();
                     }
                 }
                 catch (Exception Ex)
@@ -197,8 +198,8 @@ namespace BillSwap
                 {
                     if (DialogResult.Yes == MessageBox.Show("Do you want to Update the Record ??", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question))
                     {
-                        SqlCommand cmd = new SqlCommand("Update tblGroup set GroupName = '" + txtgrp.Text.Trim() + "',GroupCode='" + txtcode.Text.Trim() + "',CGST='" + txtcgst.Text.Trim() + "',SGST='" + txtsgst.Text.Trim() + "',CESS='" + txtcess.Text.Trim() + "',IGST='" + txtigst.Text.Trim() + "' where GroupId ='" + GroupIdlbl.Text + "'", Rinn.GetCon());
-                        Rinn.OpenCon();
+                        Rinn.Open();
+                        SqlCommand cmd = new SqlCommand("Update tblGroup set GroupName = '" + txtgrp.Text.Trim() + "',GroupCode='" + txtcode.Text.Trim() + "',CGST='" + txtcgst.Text.Trim() + "',SGST='" + txtsgst.Text.Trim() + "',CESS='" + txtcess.Text.Trim() + "',IGST='" + txtigst.Text.Trim() + "' where GroupId ='" + GroupIdlbl.Text + "'", Rinn);
                         int i = cmd.ExecuteNonQuery();
                         if (i > 0)
                         {
@@ -222,7 +223,7 @@ namespace BillSwap
 
         }
 
-       
+
 
         private void btncancel_Click(object sender, EventArgs e)
         {
@@ -233,8 +234,8 @@ namespace BillSwap
 
         private void dataGridView1_Click(object sender, EventArgs e)
         {
-           
-          
+
+
         }
 
         private void txtcgst_TextChanged(object sender, EventArgs e)
@@ -265,51 +266,84 @@ namespace BillSwap
 
         private void dataGroup_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            try
             {
-                int grpID = Convert.ToInt32(dataGroup.Rows[e.RowIndex].Cells["GroupId"].Value);
+                if (e.RowIndex >= 0)
+                {
+                    int grpID = Convert.ToInt32(dataGroup.Rows[e.RowIndex].Cells["GroupId"].Value);
 
-                if (dataGroup.Columns[e.ColumnIndex].Name == "Edit")
-                {
-                    LoadGroupDetails(grpID);
-                }
-                else if (dataGroup.Columns[e.ColumnIndex].Name == "Delete")
-                {
-                    DialogResult dr = MessageBox.Show("Are you sure you want to delete this Brand?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                    if (dr == DialogResult.Yes)
+                    if (dataGroup.Columns[e.ColumnIndex].Name == "Edit")
                     {
-                        string query = "Update tblGroup Set sts='0' Where GroupId = @grpID";
-                        SqlCommand cmd = new SqlCommand(query, Rinn.GetCon());
-                        cmd.Parameters.AddWithValue("@grpID", grpID);
-                        cmd.ExecuteNonQuery();
-                        MessageBox.Show("Brand deleted successfully!", "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        LoadGroupDetails(grpID);
+                    }
+                    else if (dataGroup.Columns[e.ColumnIndex].Name == "Delete")
+                    {
+                        DialogResult dr = MessageBox.Show("Are you sure you want to delete this Brand?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                        if (dr == DialogResult.Yes)
+                        {
+                            LoadGroupDetails(grpID);
+                            Rinn.Open();
+                            string query = "Update tblGroup Set sts='0' Where GroupId ='" + grpID + "'";
+                            SqlCommand cmd = new SqlCommand(query, Rinn);
+                            
+                            cmd.ExecuteNonQuery();
+                            Rinn.Close();
+                            BindCategory();
+                            btnsave.Text = "Save";
+                            Clearup();
+                            MessageBox.Show("Brand deleted successfully!", "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
+                        }
                     }
                 }
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (Rinn.State == ConnectionState.Open)
+                    Rinn.Close();
+            }
+
         }
 
         private void LoadGroupDetails(int grpID)
         {
-            Rinn.OpenCon();
-            string query = "select GroupId,GroupName,GroupCode,CGST,SGST,CESS,IGST from tblGroup Where GroupId = @GroupId";
-            SqlCommand cmd = new SqlCommand(query, Rinn.GetCon());
-            cmd.Parameters.AddWithValue("@GroupId", grpID);
-
-            SqlDataReader drt = cmd.ExecuteReader();
-            if (drt.Read())
+            try
             {
-                GroupIdlbl.Text = drt["GroupId"].ToString();
-                txtgrp.Text = drt["GroupName"].ToString();
-                txtcode.Text = drt["GroupCode"].ToString();
-                txtcgst.Text = drt["CGST"].ToString();
-                txtsgst.Text = drt["SGST"].ToString();
-                txtcess.Text = drt["CESS"].ToString();
-                txtigst.Text = drt["IGST"].ToString();
+                Rinn.Open();
+                string query = "select GroupId,GroupName,GroupCode,CGST,SGST,CESS,IGST from tblGroup Where GroupId = @GroupId";
+                SqlCommand cmd = new SqlCommand(query, Rinn);
+                cmd.Parameters.AddWithValue("@GroupId", grpID);
+
+                SqlDataReader drt = cmd.ExecuteReader();
+                if (drt.Read())
+                {
+                    GroupIdlbl.Text = drt["GroupId"].ToString();
+                    txtgrp.Text = drt["GroupName"].ToString();
+                    txtcode.Text = drt["GroupCode"].ToString();
+                    txtcgst.Text = drt["CGST"].ToString();
+                    txtsgst.Text = drt["SGST"].ToString();
+                    txtcess.Text = drt["CESS"].ToString();
+                    txtigst.Text = drt["IGST"].ToString();
+                }
+                btnsave.Text = "Update";
+                drt.Close();
+                Rinn.Close();
             }
-            btnsave.Text = "Update";
-            drt.Close();
-            Rinn.CloseCon();
+    
+            catch(Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (Rinn.State == ConnectionState.Open)
+                     Rinn.Close();
+            }
         }
     }
 }
+

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -15,7 +16,7 @@ namespace BillSwap
 {
     public partial class Supplier: Form
     {
-        DBConnect Rinn = new DBConnect();
+        SqlConnection Rinn = new SqlConnection(ConfigurationManager.ConnectionStrings["MyConStr"].ConnectionString);
         public Supplier()
         {
             InitializeComponent();
@@ -35,8 +36,8 @@ namespace BillSwap
         {
             try
             {
-                string ddr = "Select  ROW_NUMBER() over (order by SupID) as [S.No],SupID,CompName,ContactNum,Address,City,State,CAST(sts as int) as Status from TblSuppliers";
-                SqlCommand cmd = new SqlCommand(ddr, Rinn.GetCon());
+                string ddr = "Select  ROW_NUMBER() over (order by SupID) as [S.No],SupID,CompName,ContactNum,Address,City,State,CAST(sts as int) as Status from TblSuppliers Order by SupID DESC";
+                SqlCommand cmd = new SqlCommand(ddr, Rinn);
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
                 DataTable dt = new DataTable();
                 da.Fill(dt);
@@ -85,8 +86,8 @@ namespace BillSwap
 
         private void GetBankDDL()
         {
-            Rinn.OpenCon();
-            SqlCommand dd = new SqlCommand("Select * from tblBanks", Rinn.GetCon());
+            
+            SqlCommand dd = new SqlCommand("Select * from tblBanks", Rinn);
             SqlDataAdapter da = new SqlDataAdapter(dd);
             DataTable dt = new DataTable();
             da.Fill(dt);
@@ -97,9 +98,9 @@ namespace BillSwap
 
         private void GetStatesDDL()
         {
-            Rinn.OpenCon();
+           
             string qrry = "Select * from tblStates";
-            SqlCommand ff = new SqlCommand(qrry, Rinn.GetCon());
+            SqlCommand ff = new SqlCommand(qrry, Rinn);
             SqlDataAdapter da = new SqlDataAdapter(ff);
             DataTable dt = new DataTable();
             da.Fill(dt);
@@ -163,7 +164,7 @@ namespace BillSwap
                     else
                     {
                         string Chk = "Select SupID,CompName,ContactNum from TblSuppliers Where CompName ='" + txtCOM.Text.Trim() + "'";
-                        SqlCommand md = new SqlCommand(Chk, Rinn.GetCon());
+                        SqlCommand md = new SqlCommand(Chk, Rinn);
                         SqlDataAdapter da = new SqlDataAdapter(md);
                         DataTable dt = new DataTable();
                         da.Fill(dt);
@@ -173,20 +174,21 @@ namespace BillSwap
                         }
                         else
                         {
-                            Rinn.OpenCon();
+                            Rinn.Open();
                             string Insert = "Insert Into tblSuppliers (CompName,Address,City,State,Pincode,Email,PhoneNo,BankName,AccNo,IFSC,PANo,GSTIN,State2,ContactPrsn,ContactNum,Remarks,CreateDate,CreatedBy,sts) Values ('" + txtCOM.Text.Trim() + "','" + txtaddress.Text.Trim() + "','" + txtcity.Text.Trim() + "','" + ddlstate.Text.Trim() + "','" + txtpincode.Text.Trim() + "','" + txtemail.Text.Trim() + "','" + txtphone.Text.Trim() + "','" + ddlbank.Text.Trim() + "','" + txtaccno.Text.Trim() + "','" + txtifsc.Text.Trim() + "','" + txtpan.Text.Trim() + "','" + txtgstin.Text.Trim() + "','" + txtstate2.Text.Trim() + "','" + txtconperson.Text.Trim() + "','" + txtconno.Text.Trim() + "','" + txtremark.Text.Trim() + "',GETDATE(),'Owner','1')";
-                            SqlCommand cmd = new SqlCommand(Insert, Rinn.GetCon());
+                            SqlCommand cmd = new SqlCommand(Insert, Rinn);
                             int i = cmd.ExecuteNonQuery();
                             if (i > 0)
                             {
                                 MessageBox.Show("Supplier Saved Success", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                                 Clearner();
-                                GetSuppliersData();
                             }
                             else
                             {
                                 MessageBox.Show("Supplier Not Saved", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                             }
+                            Rinn.Close();
+                            GetSuppliersData();
                         }
                     }
                 }
@@ -194,21 +196,23 @@ namespace BillSwap
                 {
                     try
                     {
-                        Rinn.OpenCon();
+                        Rinn.Open();
                         string updt = "Update TblSuppliers Set CompName='" + txtCOM.Text.Trim() + "',	Address='" + txtaddress.Text.Trim() + "',	City='" + txtcity.Text.Trim() + "',	State='" + ddlstate.Text.Trim() + "',	Pincode	='" + txtpincode.Text.Trim() + "',Email='" + txtemail.Text.Trim() + "',	PhoneNo	='" + txtphone.Text.Trim() + "',BankName='" + ddlbank.Text.Trim() + "',	AccNo	='" + txtaccno.Text.Trim() + "',IFSC	='" + txtifsc.Text.Trim() + "',PANo='" + txtpan.Text.Trim() + "',	GSTIN	='" + txtgstin.Text.Trim() + "',State2	='" + txtstate2.Text.Trim() + "',ContactPrsn='" + txtconperson.Text.Trim() + "',	ContactNum	='" + txtconno.Text.Trim() + "',Remarks='" + txtremark.Text.Trim() + "', ModifierName='Owner',ModifierDate=GetDate() Where SupID = '" + SuppIDlbl.Text + "'";
-                        SqlCommand mm = new SqlCommand(updt, Rinn.GetCon());
+                        SqlCommand mm = new SqlCommand(updt, Rinn);
                         DialogResult result = MessageBox.Show("Are you sure you want to update this product?", "Confirm Update", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                         if (result == DialogResult.Yes)
                         {
                             mm.ExecuteNonQuery();
                             MessageBox.Show("Supplier Details Updated Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                             Clearner();
-                            GetSuppliersData();
+                            
                         }
                         else
                         {
                             MessageBox.Show("OK No Problem..", "OK", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         }
+                        Rinn.Close();
+                        GetSuppliersData();
                     }
                     catch (Exception ex)
                     {
@@ -308,12 +312,19 @@ namespace BillSwap
                     DialogResult dr = MessageBox.Show("Are you sure you want to delete this Supplier ?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                     if (dr == DialogResult.Yes)
                     {
+                        LoadSupplierDetails(SuppID);
+                        Rinn.Open();
                         string query = "Update TblSuppliers Set sts='0' Where SupID = @SuppID";
-                        SqlCommand cmd = new SqlCommand(query, Rinn.GetCon());
+                        SqlCommand cmd = new SqlCommand(query, Rinn);
                         cmd.Parameters.AddWithValue("@SuppID", SuppID);
                         cmd.ExecuteNonQuery();
+                        Rinn.Close();
                         MessageBox.Show("Supplier deleted successfully!", "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         GetSuppliersData();
+                    }
+                    else
+                    {
+
                     }
                 }
             }
@@ -321,9 +332,9 @@ namespace BillSwap
 
         private void LoadSupplierDetails(int SuppID)
         {
-            Rinn.OpenCon();
+            Rinn.Open();
             string quy = "Select SupID,CompName,Address,City,State,Pincode,Email,PhoneNo,BankName,AccNo,IFSC,PANo,GSTIN,State2,ContactPrsn,ContactNum,Remarks from TblSuppliers WHERE SupID = @SuppID";
-            SqlCommand cmd = new SqlCommand(quy, Rinn.GetCon());
+            SqlCommand cmd = new SqlCommand(quy, Rinn);
             cmd.Parameters.AddWithValue("@SuppID", SuppID);
             SqlDataReader drt = cmd.ExecuteReader();
             if (drt.Read())
@@ -348,7 +359,7 @@ namespace BillSwap
             }
             btnsave.Text = "Update";
             drt.Close();
-            Rinn.CloseCon();
+            Rinn.Close();
         }
     }
 }

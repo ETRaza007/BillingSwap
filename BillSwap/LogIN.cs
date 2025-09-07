@@ -10,14 +10,14 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Speech.Synthesis;
+using System.Configuration;
 
 namespace BillSwap
 {
     public partial class LogIN : Form
     {
         private SpeechHelper _speech;
-        //string connectionString = @"Data Source=RAZA;Initial Catalog=SwapBilling;Integrated Security=True;Connect Timeout=30";
-        DBConnect Rinn = new DBConnect();
+        SqlConnection Rinn = new SqlConnection(ConfigurationManager.ConnectionStrings["MyConStr"].ConnectionString);
         public LogIN()
         {
             InitializeComponent();
@@ -33,9 +33,9 @@ namespace BillSwap
                 }
                 else
                 {
+                    Rinn.Open();
                     string query = "SELECT Username, Password, Fullname FROM AdminLogin WHERE Username = '" + txtuser.Text.Trim() + "' AND Password = '" + txtpass.Text.Trim() + "'";
-                    SqlCommand cmd = new SqlCommand(query, Rinn.GetCon());
-                    Rinn.OpenCon();
+                    SqlCommand cmd = new SqlCommand(query, Rinn);
                     SqlDataAdapter da = new SqlDataAdapter(cmd);
                     DataTable dt = new DataTable();
                     da.Fill(dt);
@@ -53,13 +53,15 @@ namespace BillSwap
                         _speech.SpeakAsync($" Oops ! Something went wrong, please check your details.");
                         MessageBox.Show("❌ Check your ID and Password");
                     }
+                   
+                    Rinn.Close();
                 }
             }
             catch (Exception Ex)
             {
                 MessageBox.Show(Ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            
+
         }
 
         private void Form1_Load(object sender, EventArgs e)

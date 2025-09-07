@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -16,10 +17,9 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.ToolBar;
 
 namespace BillSwap
 {
-    public partial class AddBrand: Form
+    public partial class AddBrand : Form
     {
-        
-        DBConnect Rinn = new DBConnect();
+        SqlConnection Rinn = new SqlConnection(ConfigurationManager.ConnectionStrings["MyConStr"].ConnectionString);
         public AddBrand()
         {
             InitializeComponent();
@@ -27,7 +27,7 @@ namespace BillSwap
 
         private void AddBrand_Load(object sender, EventArgs e)
         {
-            
+
             getbrand();
             dataGridView1.Columns["BrandId"].Visible = false;
             dataGridView1.CellFormatting += dataGridView1_CellFormatting;
@@ -35,32 +35,39 @@ namespace BillSwap
 
         private void getbrand()
         {
-            string qiz = "select ROW_NUMBER() over (order by BrandId) as [S.No],BrandId,BrandName as Name,CAST(sts as int) as Status from tblBrand";
-            SqlCommand dd = new SqlCommand(qiz, Rinn.GetCon());
-            SqlDataAdapter da = new SqlDataAdapter(dd);
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-            dataGridView1.DataSource = dt;
-            
-            ttbrnd.Text = "Total Brand(s) : " + dt.Rows.Count.ToString();
-            if (dataGridView1.Columns["Edit"] == null)
+            try
             {
-                DataGridViewButtonColumn btnEdit = new DataGridViewButtonColumn();
-                btnEdit.HeaderText = "Edit";
-                btnEdit.Name = "Edit";
-                btnEdit.Text = "Edit";
-                btnEdit.UseColumnTextForButtonValue = true;
-                dataGridView1.Columns.Add(btnEdit);
-            }
+                string qiz = "select ROW_NUMBER() over (order by BrandId) as [S.No],BrandId,BrandName as Name,CAST(sts as int) as Status from tblBrand Order by BrandId DESC";
+                SqlCommand dd = new SqlCommand(qiz, Rinn);
+                SqlDataAdapter da = new SqlDataAdapter(dd);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                dataGridView1.DataSource = dt;
 
-            if (dataGridView1.Columns["Delete"] == null)
+                ttbrnd.Text = "Total Brand(s) : " + dt.Rows.Count.ToString();
+                if (dataGridView1.Columns["Edit"] == null)
+                {
+                    DataGridViewButtonColumn btnEdit = new DataGridViewButtonColumn();
+                    btnEdit.HeaderText = "Edit";
+                    btnEdit.Name = "Edit";
+                    btnEdit.Text = "Edit";
+                    btnEdit.UseColumnTextForButtonValue = true;
+                    dataGridView1.Columns.Add(btnEdit);
+                }
+
+                if (dataGridView1.Columns["Delete"] == null)
+                {
+                    DataGridViewButtonColumn btnDelete = new DataGridViewButtonColumn();
+                    btnDelete.HeaderText = "Delete";
+                    btnDelete.Name = "Delete";
+                    btnDelete.Text = "Delete";
+                    btnDelete.UseColumnTextForButtonValue = true;
+                    dataGridView1.Columns.Add(btnDelete);
+                }
+            }
+            catch (Exception ex)
             {
-                DataGridViewButtonColumn btnDelete = new DataGridViewButtonColumn();
-                btnDelete.HeaderText = "Delete";
-                btnDelete.Name = "Delete";
-                btnDelete.Text = "Delete";
-                btnDelete.UseColumnTextForButtonValue = true;
-                dataGridView1.Columns.Add(btnDelete);
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); 
             }
         }
 
@@ -83,7 +90,7 @@ namespace BillSwap
 
         private void btnadd_Click(object sender, EventArgs e)
         {
-            if(btnadd.Text == "Add")
+            if (btnadd.Text == "Add")
             {
                 try
                 {
@@ -94,11 +101,11 @@ namespace BillSwap
                     }
                     else
                     {
-                        SqlCommand cmd = new SqlCommand("Select * from tblBrand Where BrandName = '" + txtbrand.Text.Trim() + "' And sts=1", Rinn.GetCon());
+                        Rinn.Open();
+                        SqlCommand cmd = new SqlCommand("Select * from tblBrand Where BrandName = '" + txtbrand.Text.Trim() + "' And sts=1",Rinn);
                         SqlDataAdapter da = new SqlDataAdapter(cmd);
                         DataTable dt = new DataTable();
                         da.Fill(dt);
-                        Rinn.OpenCon();
                         if (dt.Rows.Count > 0)
                         {
                             MessageBox.Show("Brand Already Existed", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -106,7 +113,7 @@ namespace BillSwap
                         else
                         {
                             string Query = "insert into tblBrand (BrandName,CreatedDate,Createdby,sts) values ('" + txtbrand.Text.Trim() + "',GETDATE(),'Owner','1')";
-                            SqlCommand md = new SqlCommand(Query, Rinn.GetCon());
+                            SqlCommand md = new SqlCommand(Query, Rinn);
                             int i = md.ExecuteNonQuery();
 
                             if (i > 0)
@@ -121,6 +128,7 @@ namespace BillSwap
                                 txtbrand.Text = string.Empty;
                             }
                         }
+                        Rinn.Close();
 
                     }
 
@@ -134,9 +142,9 @@ namespace BillSwap
             {
                 try
                 {
-                    Rinn.OpenCon();
+                    Rinn.Open();
                     string Query = "Update tblBrand set BrandName='" + txtbrand.Text.Trim() + "' ,ModifierName='Owner' ,ModifierDate=GETDATE() where BrandId= '" + BrandIDlbl.Text + "'";
-                    SqlCommand md = new SqlCommand(Query, Rinn.GetCon());
+                    SqlCommand md = new SqlCommand(Query, Rinn);
                     int i = md.ExecuteNonQuery();
 
                     if (i > 0)
@@ -155,22 +163,16 @@ namespace BillSwap
                 {
                     MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
-               
-            }
-               
-            
-        }
 
-        private void dataGridView1_Click(object sender, EventArgs e)
-        {
-          
-                   
+            }
+
+
         }
 
         private void btncancel_Click(object sender, EventArgs e)
         {
             btnadd.Text = "Add";
-           
+
             txtbrand.Text = string.Empty;
         }
 
@@ -180,11 +182,11 @@ namespace BillSwap
             {
                 if (DialogResult.Yes == MessageBox.Show("Do you want to Delete This Product ??", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question))
                 {
-                    Rinn.OpenCon();
+                    Rinn.Open();
                     string Query = "Update tblBrand set sts='0' where BrandId= '" + BrandIDlbl.Text + "'";
-                    SqlCommand md = new SqlCommand(Query, Rinn.GetCon());
+                    SqlCommand md = new SqlCommand(Query, Rinn);
                     int i = md.ExecuteNonQuery();
-                    
+
                     if (i > 0)
                     {
                         MessageBox.Show("Brand Deleted Success", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -198,7 +200,7 @@ namespace BillSwap
                     }
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
@@ -216,15 +218,37 @@ namespace BillSwap
                 }
                 else if (dataGridView1.Columns[e.ColumnIndex].Name == "Delete")
                 {
-                    DialogResult dr = MessageBox.Show("Are you sure you want to delete this Brand?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                    if (dr == DialogResult.Yes)
+                    try
                     {
-                        string query = "Update tblBrand Set sts='0' Where BrandId = @brandid";
-                        SqlCommand cmd = new SqlCommand(query, Rinn.GetCon());
-                        cmd.Parameters.AddWithValue("@brandid", brandid);
-                        cmd.ExecuteNonQuery();
-                        MessageBox.Show("Brand deleted successfully!", "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        
+                        LoadBrandDetails(brandid);
+                        if (DialogResult.Yes == MessageBox.Show("Do you want to Delete This Product ??", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question))
+                        {
+                            Rinn.Open();
+                            string Query = "Update tblBrand set sts='0' where BrandId= '" + BrandIDlbl.Text + "'";
+                            SqlCommand md = new SqlCommand(Query, Rinn);
+                            int i = md.ExecuteNonQuery();
+
+                            if (i > 0)
+                            {
+                                MessageBox.Show("Brand Deleted Success", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                getbrand();
+                                btnadd.Text = "Add";
+                            }
+                            else
+                            {
+                                MessageBox.Show("Brand Not Deleted..!!!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                txtbrand.Text = string.Empty;
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                    finally
+                    {
+                        if (Rinn.State == ConnectionState.Open)
+                            Rinn.Close();
                     }
                 }
             }
@@ -232,20 +256,27 @@ namespace BillSwap
 
         private void LoadBrandDetails(int brandid)
         {
-            Rinn.OpenCon();
-            string query = "select BrandId,BrandName from tblBrand Where BrandID = @brandid";
-            SqlCommand cmd = new SqlCommand(query, Rinn.GetCon());
-            cmd.Parameters.AddWithValue("@brandid", brandid);
-
-            SqlDataReader drt = cmd.ExecuteReader();
-            if (drt.Read())
+            try
             {
-                BrandIDlbl.Text = drt["BrandId"].ToString();
-                txtbrand.Text = drt["BrandName"].ToString();
+                Rinn.Open();
+                string query = "select BrandId,BrandName from tblBrand Where BrandID = @brandid";
+                SqlCommand cmd = new SqlCommand(query, Rinn);
+                cmd.Parameters.AddWithValue("@brandid", brandid);
+
+                SqlDataReader drt = cmd.ExecuteReader();
+                if (drt.Read())
+                {
+                    BrandIDlbl.Text = drt["BrandId"].ToString();
+                    txtbrand.Text = drt["BrandName"].ToString();
+                }
+                btnadd.Text = "Update";
+                drt.Close();
+                Rinn.Close();
             }
-            btnadd.Text = "Update";
-            drt.Close();
-            Rinn.CloseCon();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }
