@@ -28,30 +28,43 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Sales));
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.Getinvoice = new System.Windows.Forms.DataGridView();
+            this.lbltotal = new System.Windows.Forms.Label();
+            this.dateTimePicker2 = new System.Windows.Forms.DateTimePicker();
+            this.textBox11 = new System.Windows.Forms.TextBox();
+            this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.textBox15 = new System.Windows.Forms.TextBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.txtCustomer = new System.Windows.Forms.TextBox();
+            this.ddlstate = new System.Windows.Forms.ComboBox();
+            this.txtDT = new System.Windows.Forms.DateTimePicker();
             this.cbClient = new System.Windows.Forms.CheckBox();
             this.cbCash = new System.Windows.Forms.CheckBox();
             this.label10 = new System.Windows.Forms.Label();
-            this.ddlCustmer = new System.Windows.Forms.ComboBox();
             this.label9 = new System.Windows.Forms.Label();
+            this.ddlCustmer = new System.Windows.Forms.ComboBox();
             this.label8 = new System.Windows.Forms.Label();
             this.txtcustGSTIN = new System.Windows.Forms.TextBox();
-            this.lblcustmer = new System.Windows.Forms.Label();
             this.txtaddress = new System.Windows.Forms.TextBox();
             this.txtContact = new System.Windows.Forms.TextBox();
             this.ddltype = new System.Windows.Forms.ComboBox();
             this.label5 = new System.Windows.Forms.Label();
+            this.lblcustmer = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.txtInvoicNo = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.btnsave = new System.Windows.Forms.Button();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.txttotal = new System.Windows.Forms.TextBox();
             this.label12 = new System.Windows.Forms.Label();
             this.txtCess = new System.Windows.Forms.TextBox();
@@ -72,21 +85,20 @@
             this.label25 = new System.Windows.Forms.Label();
             this.label24 = new System.Windows.Forms.Label();
             this.tabPage2 = new System.Windows.Forms.TabPage();
-            this.txtDT = new System.Windows.Forms.DateTimePicker();
-            this.textBox11 = new System.Windows.Forms.TextBox();
-            this.dateTimePicker2 = new System.Windows.Forms.DateTimePicker();
-            this.pictureBox4 = new System.Windows.Forms.PictureBox();
-            this.btnsave = new System.Windows.Forms.Button();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.ddlstate = new System.Windows.Forms.ComboBox();
-            this.txtCustomer = new System.Windows.Forms.TextBox();
+            this.lblsubtotal = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
+            this.label13 = new System.Windows.Forms.Label();
+            this.label19 = new System.Windows.Forms.Label();
+            this.label20 = new System.Windows.Forms.Label();
+            this.label21 = new System.Windows.Forms.Label();
+            this.label22 = new System.Windows.Forms.Label();
+            this.label26 = new System.Windows.Forms.Label();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
-            this.groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-            this.groupBox2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.Getinvoice)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
+            this.groupBox1.SuspendLayout();
+            this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
@@ -105,12 +117,21 @@
             // 
             // tabPage1
             // 
+            this.tabPage1.Controls.Add(this.label20);
+            this.tabPage1.Controls.Add(this.label21);
+            this.tabPage1.Controls.Add(this.label22);
+            this.tabPage1.Controls.Add(this.label26);
+            this.tabPage1.Controls.Add(this.label19);
+            this.tabPage1.Controls.Add(this.label13);
+            this.tabPage1.Controls.Add(this.label7);
+            this.tabPage1.Controls.Add(this.lblsubtotal);
+            this.tabPage1.Controls.Add(this.Getinvoice);
+            this.tabPage1.Controls.Add(this.lbltotal);
             this.tabPage1.Controls.Add(this.dateTimePicker2);
             this.tabPage1.Controls.Add(this.textBox11);
             this.tabPage1.Controls.Add(this.pictureBox4);
             this.tabPage1.Controls.Add(this.textBox15);
             this.tabPage1.Controls.Add(this.groupBox1);
-            this.tabPage1.Controls.Add(this.dataGridView1);
             this.tabPage1.Controls.Add(this.groupBox2);
             this.tabPage1.Controls.Add(this.label23);
             this.tabPage1.Controls.Add(this.label25);
@@ -123,10 +144,89 @@
             this.tabPage1.Text = "Sale Invoice";
             this.tabPage1.UseVisualStyleBackColor = true;
             // 
+            // Getinvoice
+            // 
+            this.Getinvoice.AllowUserToAddRows = false;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(239)))), ((int)(((byte)(249)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Getinvoice.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            this.Getinvoice.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.Getinvoice.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.Getinvoice.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(243)))), ((int)(((byte)(244)))));
+            this.Getinvoice.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.Getinvoice.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            this.Getinvoice.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.Getinvoice.DefaultCellStyle = dataGridViewCellStyle3;
+            this.Getinvoice.Location = new System.Drawing.Point(10, 276);
+            this.Getinvoice.Name = "Getinvoice";
+            this.Getinvoice.RowHeadersVisible = false;
+            this.Getinvoice.RowHeadersWidth = 51;
+            this.Getinvoice.RowTemplate.Height = 24;
+            this.Getinvoice.ScrollBars = System.Windows.Forms.ScrollBars.None;
+            this.Getinvoice.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.Getinvoice.Size = new System.Drawing.Size(1270, 322);
+            this.Getinvoice.TabIndex = 42;
+            this.Getinvoice.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Getinvoice_CellClick);
+            // 
+            // lbltotal
+            // 
+            this.lbltotal.AutoSize = true;
+            this.lbltotal.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbltotal.ForeColor = System.Drawing.Color.Black;
+            this.lbltotal.Location = new System.Drawing.Point(8, 656);
+            this.lbltotal.Name = "lbltotal";
+            this.lbltotal.Size = new System.Drawing.Size(143, 28);
+            this.lbltotal.TabIndex = 41;
+            this.lbltotal.Text = "Total item(s) : 0";
+            // 
+            // dateTimePicker2
+            // 
+            this.dateTimePicker2.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dateTimePicker2.Location = new System.Drawing.Point(455, 645);
+            this.dateTimePicker2.Name = "dateTimePicker2";
+            this.dateTimePicker2.Size = new System.Drawing.Size(184, 25);
+            this.dateTimePicker2.TabIndex = 40;
+            // 
+            // textBox11
+            // 
+            this.textBox11.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textBox11.Location = new System.Drawing.Point(455, 676);
+            this.textBox11.Name = "textBox11";
+            this.textBox11.Size = new System.Drawing.Size(184, 25);
+            this.textBox11.TabIndex = 39;
+            this.textBox11.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // pictureBox4
+            // 
+            this.pictureBox4.BackColor = System.Drawing.Color.White;
+            this.pictureBox4.Image = global::BillSwap.Properties.Resources.icons8_rupee_24;
+            this.pictureBox4.Location = new System.Drawing.Point(457, 708);
+            this.pictureBox4.Name = "pictureBox4";
+            this.pictureBox4.Size = new System.Drawing.Size(22, 22);
+            this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox4.TabIndex = 38;
+            this.pictureBox4.TabStop = false;
+            // 
             // textBox15
             // 
             this.textBox15.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox15.Location = new System.Drawing.Point(731, 646);
+            this.textBox15.Location = new System.Drawing.Point(455, 707);
             this.textBox15.Name = "textBox15";
             this.textBox15.Size = new System.Drawing.Size(184, 25);
             this.textBox15.TabIndex = 37;
@@ -139,16 +239,16 @@
             this.groupBox1.Controls.Add(this.txtDT);
             this.groupBox1.Controls.Add(this.cbClient);
             this.groupBox1.Controls.Add(this.cbCash);
-            this.groupBox1.Controls.Add(this.ddlCustmer);
             this.groupBox1.Controls.Add(this.label10);
             this.groupBox1.Controls.Add(this.label9);
+            this.groupBox1.Controls.Add(this.ddlCustmer);
             this.groupBox1.Controls.Add(this.label8);
             this.groupBox1.Controls.Add(this.txtcustGSTIN);
             this.groupBox1.Controls.Add(this.txtaddress);
             this.groupBox1.Controls.Add(this.txtContact);
-            this.groupBox1.Controls.Add(this.lblcustmer);
             this.groupBox1.Controls.Add(this.ddltype);
             this.groupBox1.Controls.Add(this.label5);
+            this.groupBox1.Controls.Add(this.lblcustmer);
             this.groupBox1.Controls.Add(this.label4);
             this.groupBox1.Controls.Add(this.label3);
             this.groupBox1.Controls.Add(this.label1);
@@ -162,6 +262,35 @@
             this.groupBox1.TabIndex = 31;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Invoice Information";
+            // 
+            // txtCustomer
+            // 
+            this.txtCustomer.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtCustomer.Location = new System.Drawing.Point(14, 124);
+            this.txtCustomer.Name = "txtCustomer";
+            this.txtCustomer.Size = new System.Drawing.Size(235, 30);
+            this.txtCustomer.TabIndex = 34;
+            this.txtCustomer.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // ddlstate
+            // 
+            this.ddlstate.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ddlstate.FormattingEnabled = true;
+            this.ddlstate.Items.AddRange(new object[] {
+            "GST",
+            "Non-GST"});
+            this.ddlstate.Location = new System.Drawing.Point(772, 55);
+            this.ddlstate.Name = "ddlstate";
+            this.ddlstate.Size = new System.Drawing.Size(235, 31);
+            this.ddlstate.TabIndex = 33;
+            // 
+            // txtDT
+            // 
+            this.txtDT.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtDT.Location = new System.Drawing.Point(518, 57);
+            this.txtDT.Name = "txtDT";
+            this.txtDT.Size = new System.Drawing.Size(235, 30);
+            this.txtDT.TabIndex = 32;
             // 
             // cbClient
             // 
@@ -198,16 +327,6 @@
             this.label10.TabIndex = 29;
             this.label10.Text = "Customer GSTIN";
             // 
-            // ddlCustmer
-            // 
-            this.ddlCustmer.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ddlCustmer.FormattingEnabled = true;
-            this.ddlCustmer.Location = new System.Drawing.Point(14, 123);
-            this.ddlCustmer.Name = "ddlCustmer";
-            this.ddlCustmer.Size = new System.Drawing.Size(235, 31);
-            this.ddlCustmer.TabIndex = 28;
-            this.ddlCustmer.SelectedIndexChanged += new System.EventHandler(this.ddlCustmer_SelectedIndexChanged);
-            // 
             // label9
             // 
             this.label9.AutoSize = true;
@@ -218,6 +337,16 @@
             this.label9.Size = new System.Drawing.Size(102, 23);
             this.label9.TabIndex = 27;
             this.label9.Text = "Contact No.";
+            // 
+            // ddlCustmer
+            // 
+            this.ddlCustmer.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ddlCustmer.FormattingEnabled = true;
+            this.ddlCustmer.Location = new System.Drawing.Point(14, 123);
+            this.ddlCustmer.Name = "ddlCustmer";
+            this.ddlCustmer.Size = new System.Drawing.Size(235, 31);
+            this.ddlCustmer.TabIndex = 28;
+            this.ddlCustmer.SelectedIndexChanged += new System.EventHandler(this.ddlCustmer_SelectedIndexChanged);
             // 
             // label8
             // 
@@ -237,17 +366,6 @@
             this.txtcustGSTIN.Name = "txtcustGSTIN";
             this.txtcustGSTIN.Size = new System.Drawing.Size(235, 30);
             this.txtcustGSTIN.TabIndex = 26;
-            // 
-            // lblcustmer
-            // 
-            this.lblcustmer.AutoSize = true;
-            this.lblcustmer.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblcustmer.ForeColor = System.Drawing.SystemColors.InfoText;
-            this.lblcustmer.Location = new System.Drawing.Point(10, 98);
-            this.lblcustmer.Name = "lblcustmer";
-            this.lblcustmer.Size = new System.Drawing.Size(84, 23);
-            this.lblcustmer.TabIndex = 23;
-            this.lblcustmer.Text = "Customer";
             // 
             // txtaddress
             // 
@@ -278,6 +396,7 @@
             this.ddltype.Name = "ddltype";
             this.ddltype.Size = new System.Drawing.Size(235, 31);
             this.ddltype.TabIndex = 20;
+            this.ddltype.SelectedIndexChanged += new System.EventHandler(this.ddltype_SelectedIndexChanged);
             // 
             // label5
             // 
@@ -289,6 +408,17 @@
             this.label5.Size = new System.Drawing.Size(54, 23);
             this.label5.TabIndex = 15;
             this.label5.Text = "Bill To";
+            // 
+            // lblcustmer
+            // 
+            this.lblcustmer.AutoSize = true;
+            this.lblcustmer.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblcustmer.ForeColor = System.Drawing.SystemColors.InfoText;
+            this.lblcustmer.Location = new System.Drawing.Point(14, 98);
+            this.lblcustmer.Name = "lblcustmer";
+            this.lblcustmer.Size = new System.Drawing.Size(84, 23);
+            this.lblcustmer.TabIndex = 23;
+            this.lblcustmer.Text = "Customer";
             // 
             // label4
             // 
@@ -330,7 +460,6 @@
             this.txtInvoicNo.Name = "txtInvoicNo";
             this.txtInvoicNo.Size = new System.Drawing.Size(235, 30);
             this.txtInvoicNo.TabIndex = 15;
-            this.txtInvoicNo.TextChanged += new System.EventHandler(this.txtInvoicNo_TextChanged);
             // 
             // label2
             // 
@@ -342,17 +471,6 @@
             this.label2.Size = new System.Drawing.Size(104, 23);
             this.label2.TabIndex = 11;
             this.label2.Text = "Invoice Type";
-            // 
-            // dataGridView1
-            // 
-            this.dataGridView1.BackgroundColor = System.Drawing.Color.PaleTurquoise;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(10, 276);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(1270, 302);
-            this.dataGridView1.TabIndex = 12;
             // 
             // groupBox2
             // 
@@ -383,6 +501,45 @@
             this.groupBox2.TabIndex = 11;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Particulars";
+            // 
+            // btnsave
+            // 
+            this.btnsave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(59)))), ((int)(((byte)(113)))), ((int)(((byte)(202)))));
+            this.btnsave.FlatAppearance.BorderSize = 0;
+            this.btnsave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnsave.ForeColor = System.Drawing.Color.White;
+            this.btnsave.Image = global::BillSwap.Properties.Resources.icons8_save_24;
+            this.btnsave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnsave.Location = new System.Drawing.Point(1123, 42);
+            this.btnsave.Name = "btnsave";
+            this.btnsave.Size = new System.Drawing.Size(114, 44);
+            this.btnsave.TabIndex = 41;
+            this.btnsave.Text = "   Save";
+            this.btnsave.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnsave.UseVisualStyleBackColor = false;
+            this.btnsave.Click += new System.EventHandler(this.btnsave_Click);
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.BackColor = System.Drawing.Color.White;
+            this.pictureBox2.Image = global::BillSwap.Properties.Resources.icons8_rupee_24;
+            this.pictureBox2.Location = new System.Drawing.Point(926, 58);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(28, 28);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox2.TabIndex = 40;
+            this.pictureBox2.TabStop = false;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.BackColor = System.Drawing.Color.White;
+            this.pictureBox1.Image = global::BillSwap.Properties.Resources.icons8_rupee_24;
+            this.pictureBox1.Location = new System.Drawing.Point(462, 58);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(28, 28);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 39;
+            this.pictureBox1.TabStop = false;
             // 
             // txttotal
             // 
@@ -555,7 +712,7 @@
             this.label23.AutoSize = true;
             this.label23.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label23.ForeColor = System.Drawing.SystemColors.InfoText;
-            this.label23.Location = new System.Drawing.Point(645, 649);
+            this.label23.Location = new System.Drawing.Point(369, 710);
             this.label23.Name = "label23";
             this.label23.Size = new System.Drawing.Size(53, 17);
             this.label23.TabIndex = 34;
@@ -566,7 +723,7 @@
             this.label25.AutoSize = true;
             this.label25.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label25.ForeColor = System.Drawing.SystemColors.InfoText;
-            this.label25.Location = new System.Drawing.Point(645, 587);
+            this.label25.Location = new System.Drawing.Point(369, 648);
             this.label25.Name = "label25";
             this.label25.Size = new System.Drawing.Size(35, 17);
             this.label25.TabIndex = 32;
@@ -577,7 +734,7 @@
             this.label24.AutoSize = true;
             this.label24.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label24.ForeColor = System.Drawing.SystemColors.InfoText;
-            this.label24.Location = new System.Drawing.Point(645, 618);
+            this.label24.Location = new System.Drawing.Point(369, 679);
             this.label24.Name = "label24";
             this.label24.Size = new System.Drawing.Size(43, 17);
             this.label24.TabIndex = 33;
@@ -593,101 +750,85 @@
             this.tabPage2.Text = "Search & Mange Invoice";
             this.tabPage2.UseVisualStyleBackColor = true;
             // 
-            // txtDT
+            // lblsubtotal
             // 
-            this.txtDT.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtDT.Location = new System.Drawing.Point(518, 57);
-            this.txtDT.Name = "txtDT";
-            this.txtDT.Size = new System.Drawing.Size(235, 30);
-            this.txtDT.TabIndex = 32;
+            this.lblsubtotal.AutoSize = true;
+            this.lblsubtotal.Font = new System.Drawing.Font("Segoe UI Semibold", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblsubtotal.Location = new System.Drawing.Point(695, 644);
+            this.lblsubtotal.Name = "lblsubtotal";
+            this.lblsubtotal.Size = new System.Drawing.Size(64, 17);
+            this.lblsubtotal.TabIndex = 43;
+            this.lblsubtotal.Text = "Sub Total";
             // 
-            // textBox11
+            // label7
             // 
-            this.textBox11.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox11.Location = new System.Drawing.Point(731, 615);
-            this.textBox11.Name = "textBox11";
-            this.textBox11.Size = new System.Drawing.Size(184, 25);
-            this.textBox11.TabIndex = 39;
-            this.textBox11.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.Location = new System.Drawing.Point(695, 666);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(90, 17);
+            this.label7.TabIndex = 44;
+            this.label7.Text = "Add CGST (%)";
             // 
-            // dateTimePicker2
+            // label13
             // 
-            this.dateTimePicker2.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dateTimePicker2.Location = new System.Drawing.Point(731, 584);
-            this.dateTimePicker2.Name = "dateTimePicker2";
-            this.dateTimePicker2.Size = new System.Drawing.Size(184, 25);
-            this.dateTimePicker2.TabIndex = 40;
+            this.label13.AutoSize = true;
+            this.label13.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label13.Location = new System.Drawing.Point(695, 711);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(119, 23);
+            this.label13.TabIndex = 45;
+            this.label13.Text = "Total Amount";
             // 
-            // pictureBox4
+            // label19
             // 
-            this.pictureBox4.BackColor = System.Drawing.Color.White;
-            this.pictureBox4.Image = global::BillSwap.Properties.Resources.icons8_rupee_24;
-            this.pictureBox4.Location = new System.Drawing.Point(733, 647);
-            this.pictureBox4.Name = "pictureBox4";
-            this.pictureBox4.Size = new System.Drawing.Size(22, 22);
-            this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox4.TabIndex = 38;
-            this.pictureBox4.TabStop = false;
+            this.label19.AutoSize = true;
+            this.label19.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label19.Location = new System.Drawing.Point(695, 688);
+            this.label19.Name = "label19";
+            this.label19.Size = new System.Drawing.Size(89, 17);
+            this.label19.TabIndex = 46;
+            this.label19.Text = "Add SGST (%)";
             // 
-            // btnsave
+            // label20
             // 
-            this.btnsave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(59)))), ((int)(((byte)(113)))), ((int)(((byte)(202)))));
-            this.btnsave.FlatAppearance.BorderSize = 0;
-            this.btnsave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnsave.ForeColor = System.Drawing.Color.White;
-            this.btnsave.Image = global::BillSwap.Properties.Resources.icons8_save_24;
-            this.btnsave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnsave.Location = new System.Drawing.Point(1123, 42);
-            this.btnsave.Name = "btnsave";
-            this.btnsave.Size = new System.Drawing.Size(114, 44);
-            this.btnsave.TabIndex = 41;
-            this.btnsave.Text = "   Save";
-            this.btnsave.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnsave.UseVisualStyleBackColor = false;
-            this.btnsave.Click += new System.EventHandler(this.btnsave_Click);
+            this.label20.AutoSize = true;
+            this.label20.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label20.Location = new System.Drawing.Point(835, 689);
+            this.label20.Name = "label20";
+            this.label20.Size = new System.Drawing.Size(15, 17);
+            this.label20.TabIndex = 50;
+            this.label20.Text = "₹";
             // 
-            // pictureBox2
+            // label21
             // 
-            this.pictureBox2.BackColor = System.Drawing.Color.White;
-            this.pictureBox2.Image = global::BillSwap.Properties.Resources.icons8_rupee_24;
-            this.pictureBox2.Location = new System.Drawing.Point(926, 58);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(28, 28);
-            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox2.TabIndex = 40;
-            this.pictureBox2.TabStop = false;
+            this.label21.AutoSize = true;
+            this.label21.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label21.Location = new System.Drawing.Point(835, 712);
+            this.label21.Name = "label21";
+            this.label21.Size = new System.Drawing.Size(20, 23);
+            this.label21.TabIndex = 49;
+            this.label21.Text = "₹";
             // 
-            // pictureBox1
+            // label22
             // 
-            this.pictureBox1.BackColor = System.Drawing.Color.White;
-            this.pictureBox1.Image = global::BillSwap.Properties.Resources.icons8_rupee_24;
-            this.pictureBox1.Location = new System.Drawing.Point(462, 58);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(28, 28);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 39;
-            this.pictureBox1.TabStop = false;
+            this.label22.AutoSize = true;
+            this.label22.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label22.Location = new System.Drawing.Point(835, 667);
+            this.label22.Name = "label22";
+            this.label22.Size = new System.Drawing.Size(15, 17);
+            this.label22.TabIndex = 48;
+            this.label22.Text = "₹";
             // 
-            // ddlstate
+            // label26
             // 
-            this.ddlstate.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ddlstate.FormattingEnabled = true;
-            this.ddlstate.Items.AddRange(new object[] {
-            "GST",
-            "Non-GST"});
-            this.ddlstate.Location = new System.Drawing.Point(772, 55);
-            this.ddlstate.Name = "ddlstate";
-            this.ddlstate.Size = new System.Drawing.Size(235, 31);
-            this.ddlstate.TabIndex = 33;
-            // 
-            // txtCustomer
-            // 
-            this.txtCustomer.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCustomer.Location = new System.Drawing.Point(14, 124);
-            this.txtCustomer.Name = "txtCustomer";
-            this.txtCustomer.Size = new System.Drawing.Size(235, 30);
-            this.txtCustomer.TabIndex = 34;
-            this.txtCustomer.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.label26.AutoSize = true;
+            this.label26.Font = new System.Drawing.Font("Segoe UI Semibold", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label26.Location = new System.Drawing.Point(835, 645);
+            this.label26.Name = "label26";
+            this.label26.Size = new System.Drawing.Size(15, 17);
+            this.label26.TabIndex = 47;
+            this.label26.Text = "₹";
             // 
             // Sales
             // 
@@ -705,12 +846,12 @@
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
             this.tabPage1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.Getinvoice)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
@@ -741,7 +882,6 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtInvoicNo;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.TextBox txttotal;
         private System.Windows.Forms.Label label12;
@@ -771,5 +911,15 @@
         private System.Windows.Forms.Button btnsave;
         private System.Windows.Forms.ComboBox ddlstate;
         private System.Windows.Forms.TextBox txtCustomer;
+        private System.Windows.Forms.Label lbltotal;
+        private System.Windows.Forms.DataGridView Getinvoice;
+        private System.Windows.Forms.Label label19;
+        private System.Windows.Forms.Label label13;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.Label lblsubtotal;
+        private System.Windows.Forms.Label label20;
+        private System.Windows.Forms.Label label21;
+        private System.Windows.Forms.Label label22;
+        private System.Windows.Forms.Label label26;
     }
 }

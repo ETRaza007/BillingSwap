@@ -53,7 +53,7 @@ namespace BillSwap
                     DataGridViewButtonColumn btnEdit = new DataGridViewButtonColumn();
                     btnEdit.HeaderText = "Edit";
                     btnEdit.Name = "Edit";
-                    btnEdit.Text = "Edit";
+                    btnEdit.Text = "📝";
                     btnEdit.UseColumnTextForButtonValue = true;
                     dataGrid.Columns.Add(btnEdit);
                 }
@@ -63,7 +63,7 @@ namespace BillSwap
                     DataGridViewButtonColumn btnDelete = new DataGridViewButtonColumn();
                     btnDelete.HeaderText = "Delete";
                     btnDelete.Name = "Delete";
-                    btnDelete.Text = "Delete";
+                    btnDelete.Text = "🗑️";
                     btnDelete.UseColumnTextForButtonValue = true;
                     dataGrid.Columns.Add(btnDelete);
                 }
