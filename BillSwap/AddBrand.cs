@@ -37,7 +37,7 @@ namespace BillSwap
         {
             try
             {
-                string qiz = "select ROW_NUMBER() over (order by BrandId) as [S.No],BrandId,BrandName as Name,CAST(sts as int) as Status from tblBrand Order by BrandId DESC";
+                string qiz = "select ROW_NUMBER() over (order by BrandId) as [S.No],BrandId,BrandName as Name,CAST(sts as int) as Status from tblBrand";
                 SqlCommand dd = new SqlCommand(qiz, Rinn);
                 SqlDataAdapter da = new SqlDataAdapter(dd);
                 DataTable dt = new DataTable();

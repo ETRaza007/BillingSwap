@@ -53,7 +53,7 @@ namespace BillSwap
             try
             {
                 Rinn.Open();
-                SqlCommand cmd = new SqlCommand("Select  ROW_NUMBER() over (order by GroupId) as [S.No],GroupId,GroupName as Name,GroupCode as Code,CGST as [CGST (%)],SGST as [SGST (%)],CESS as [CESS (%)],IGST as [IGST (%)],CAST(sts as int) As Status from tblGroup Order by GroupId DESC", Rinn);
+                SqlCommand cmd = new SqlCommand("Select  ROW_NUMBER() over (order by GroupId) as [S.No],GroupId,GroupName as Name,GroupCode as Code,CGST as [CGST (%)],SGST as [SGST (%)],CESS as [CESS (%)],IGST as [IGST (%)],CAST(sts as int) As Status from tblGroup", Rinn);
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
                 DataTable dt = new DataTable();
                 da.Fill(dt);

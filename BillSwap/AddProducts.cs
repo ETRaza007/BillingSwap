@@ -40,7 +40,7 @@ namespace BillSwap
             try
             {
                 Rinn.Open();
-                string pdata = "select  ROW_NUMBER() over (order by ProID) as [S.No],ProID,GroupNme as [Group],GroupCde as Brand,ProductNme as [Product Name],PrintNme as [Print Name],Units,PurchasePrice as [Puchase Price],SalePrice as [Sale Price],MinSalePrice as [Min. Sale Price],MRP,HANCODE as HSN,CGST,SGST,IGST,Salediscount as [Sale Discount %], CAST(Status as int) as Status from tblproduct Order by ProID DESC";
+                string pdata = "select  ROW_NUMBER() over (order by ProID) as [S.No],ProID,GroupNme as [Group],GroupCde as Brand,ProductNme as [Product Name],PrintNme as [Print Name],Units,PurchasePrice as [Puchase Price],SalePrice as [Sale Price],MinSalePrice as [Min. Sale Price],MRP,HANCODE as HSN,CGST,SGST,IGST,Salediscount as [Sale Discount %], CAST(Status as int) as Status from tblproduct";
                 SqlCommand df = new SqlCommand(pdata, Rinn);
                 SqlDataAdapter da = new SqlDataAdapter(df);
                 DataTable dt = new DataTable();

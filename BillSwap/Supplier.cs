@@ -36,7 +36,7 @@ namespace BillSwap
         {
             try
             {
-                string ddr = "Select  ROW_NUMBER() over (order by SupID) as [S.No],SupID,CompName,ContactNum,Address,City,State,CAST(sts as int) as Status from TblSuppliers Order by SupID DESC";
+                string ddr = "Select  ROW_NUMBER() over (order by SupID) as [S.No],SupID,CompName,ContactNum,Address,City,State,CAST(sts as int) as Status from TblSuppliers";
                 SqlCommand cmd = new SqlCommand(ddr, Rinn);
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
                 DataTable dt = new DataTable();
