@@ -113,6 +113,7 @@
     <Compile Include="DashboardNew.Designer.cs">
       <DependentUpon>DashboardNew.cs</DependentUpon>
     </Compile>
+    <Compile Include="HelperClass.cs" />
     <Compile Include="LogIN.cs">
       <SubType>Form</SubType>
     </Compile>

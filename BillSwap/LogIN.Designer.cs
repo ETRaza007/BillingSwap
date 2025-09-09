@@ -356,6 +356,7 @@
             this.ddlstate.Name = "ddlstate";
             this.ddlstate.Size = new System.Drawing.Size(220, 31);
             this.ddlstate.TabIndex = 25;
+            this.ddlstate.SelectedIndexChanged += new System.EventHandler(this.ddlstate_SelectedIndexChanged);
             // 
             // txtcountry
             // 

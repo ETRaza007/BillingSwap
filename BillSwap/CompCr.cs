@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Configuration;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -12,9 +14,11 @@ namespace BillSwap
 {
     public partial class CompCr: Form
     {
+        SqlConnection Rinn = new SqlConnection(ConfigurationManager.ConnectionStrings["MyConStr"].ConnectionString);
         public CompCr()
         {
             InitializeComponent();
+            LoadCompDetails();
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -22,6 +26,19 @@ namespace BillSwap
             DashboardNew objj = new DashboardNew();
             objj.Show();
             this.Hide();
+        }
+
+        private void LoadCompDetails()
+        {
+            try
+            {
+                Rinn.Open();
+                string CompD = "";
+            }
+            catch (Exception Ex)
+            {
+                MessageBox.Show(Ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void pictureClose_Click(object sender, EventArgs e)

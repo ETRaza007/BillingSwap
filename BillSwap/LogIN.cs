@@ -22,6 +22,46 @@ namespace BillSwap
         public LogIN()
         {
             InitializeComponent();
+            DDLState();
+        }
+
+        private void DDLState()
+        {
+            ddlstate.SelectedIndexChanged -= ddlstate_SelectedIndexChanged; 
+            string query = "SELECT StateId, StateName FROM tblStates ORDER BY StateName";
+            SqlDataAdapter da = new SqlDataAdapter(query, Rinn);
+            DataTable dt = new DataTable();
+            da.Fill(dt);
+            ddlstate.DataSource = dt;
+            ddlstate.DisplayMember = "StateName";
+            ddlstate.ValueMember = "StateId";
+            ddlstate.SelectedIndex = -1;
+            ddlstate.SelectedIndexChanged += ddlstate_SelectedIndexChanged; 
+        }
+
+        private void ddlstate_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddlstate.SelectedIndex != -1 && ddlstate.SelectedValue != null)
+            {
+                int stateId;
+                if (ddlstate.SelectedValue is int)
+                {
+                    stateId = (int)ddlstate.SelectedValue;
+                }
+                else
+                {
+                    stateId = Convert.ToInt32(ddlstate.SelectedValue.ToString());
+                }                   
+                string query = "SELECT DistrictId, DistrictName FROM tblDistricts WHERE StateId='"+ stateId + "' ORDER BY DistrictName";
+                SqlCommand cmd = new SqlCommand(query, Rinn);
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                ddlcity.DataSource = dt;
+                ddlcity.DisplayMember = "DistrictName";
+                ddlcity.ValueMember = "DistrictId";
+                ddlcity.SelectedIndex = -1;
+            }
         }
 
         private void btnlogin_Click(object sender, EventArgs e)
@@ -61,7 +101,7 @@ namespace BillSwap
                         _speech.SpeakAsync($" Oops ! Something went wrong, please check your details.");
                         MessageBox.Show("❌ Check your ID and Password");
                     }
-                   
+
                     Rinn.Close();
                 }
             }
@@ -133,10 +173,31 @@ namespace BillSwap
                 }
                 else
                 {
-                    CompCr objj = new CompCr();
-                    objj.Show();
-                    this.Hide();
-                } 
+                    try
+                    {
+                        Rinn.Open();
+                        string admin = "Insert into tblAdminInfo (CompName,PersonName,ContactNo,EmailID,Country,StateId,DistrictId,Pasword,CreateDate,CreatedBy) Values ('" + txtcomName.Text.Trim() + "','" + txtPers.Text.Trim() + "','" + txtCont.Text.Trim() + "','" + Txtemail.Text.Trim() + "','" + txtcountry.Text.Trim() + "','" + ddlstate.SelectedValue + "','" + ddlcity.SelectedValue + "','" + txtpasswrd.Text.Trim() + "',GETDATE(),'" + txtPers.Text.Trim() + "')";
+                        SqlCommand cmd = new SqlCommand(admin, Rinn);
+                        int i = cmd.ExecuteNonQuery();
+                        Rinn.Close();
+                        if (i > 0)
+                        {
+                            MessageBox.Show("Your Registration is SuccessFully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            CompCr objj = new CompCr();
+                            objj.Show();
+                            this.Hide();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Sale Invoice Recorded Not Saved", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        }
+                    }
+                    catch (Exception Ex)
+                    {
+                        MessageBox.Show(Ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+
+                }
             }
             catch (Exception Ex)
             {
@@ -164,12 +225,12 @@ namespace BillSwap
         {
             if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
             {
-                e.Handled = true; 
-            }          
+                e.Handled = true;
+            }
             TextBox txt = sender as TextBox;
             if (char.IsDigit(e.KeyChar) && txt.Text.Length >= 10)
             {
-                e.Handled = true; 
+                e.Handled = true;
             }
         }
 
@@ -183,9 +244,10 @@ namespace BillSwap
         {
             if (!IsValidEmail(Txtemail.Text))
             {
-                MessageBox.Show("Please enter a valid email address.","Invalid Email",MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                MessageBox.Show("Please enter a valid email address.", "Invalid Email", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 Txtemail.Focus();
             }
         }
+
     }
 }

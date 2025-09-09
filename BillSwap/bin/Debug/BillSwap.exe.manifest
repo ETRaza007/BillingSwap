@@ -42,24 +42,24 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BillSwap.exe" size="4425656">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BillSwap.exe" size="4427704">
       <assemblyIdentity name="BillSwap" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>bvMeH7cKWmcXEpsRFlAaMP8N3yrQMbUY5dmBZyKXgpU=</dsig:DigestValue>
+        <dsig:DigestValue>nTqlacK4DR9H87cIgAC2dDcIoz/H7/uecqrYzZ24hRk=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
-  <file name="BillSwap.exe.config" size="399">
+  <file name="BillSwap.exe.config" size="412">
     <hash>
       <dsig:Transforms>
         <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-      <dsig:DigestValue>nV5WjDnsf0SFZQiL0T3sD/5XVEjO/ebgvIjMwPgSF7U=</dsig:DigestValue>
+      <dsig:DigestValue>VaZbU3PT6I1d/9Ys+DvttJs3qkbdbfA45dd5NyVANmg=</dsig:DigestValue>
     </hash>
   </file>
 </asmv1:assembly>
