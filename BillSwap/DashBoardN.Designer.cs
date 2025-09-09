@@ -109,11 +109,11 @@
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.SystemColors.Window;
-            this.label2.Location = new System.Drawing.Point(40, 6);
+            this.label2.Location = new System.Drawing.Point(54, 6);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(161, 39);
+            this.label2.Size = new System.Drawing.Size(125, 39);
             this.label2.TabIndex = 7;
-            this.label2.Text = "Purchase";
+            this.label2.Text = "Brands";
             // 
             // panel10
             // 
