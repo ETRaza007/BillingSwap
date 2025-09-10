@@ -3,36 +3,40 @@
   "WorkspaceRootPath": "D:\\GitHub\\BillingSwap\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|d:\\github\\billingswap\\billswap\\compcr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|solutionrelative:billswap\\compcr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|d:\\github\\billingswap\\billswap\\addproducts.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|solutionrelative:billswap\\addproducts.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|d:\\github\\billingswap\\billswap\\compcr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|solutionrelative:billswap\\compcr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|d:\\github\\billingswap\\billswap\\addproducts.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|solutionrelative:billswap\\addproducts.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|d:\\github\\billingswap\\billswap\\addgroup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|solutionrelative:billswap\\addgroup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|d:\\github\\billingswap\\billswap\\addgroup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|solutionrelative:billswap\\addgroup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|d:\\github\\billingswap\\billswap\\addgroup.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|solutionrelative:billswap\\addgroup.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|d:\\github\\billingswap\\billswap\\addbrand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|solutionrelative:billswap\\addbrand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|d:\\github\\billingswap\\billswap\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|solutionrelative:billswap\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|D:\\GitHub\\BillingSwap\\billswap\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|d:\\github\\billingswap\\billswap\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|solutionrelative:billswap\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|D:\\GitHub\\BillingSwap\\billswap\\sales.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|solutionrelative:billswap\\sales.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|d:\\github\\billingswap\\billswap\\sales.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|solutionrelative:billswap\\sales.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|D:\\GitHub\\BillingSwap\\billswap\\login.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|solutionrelative:billswap\\login.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|d:\\github\\billingswap\\billswap\\app.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
-      "RelativeMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|solutionrelative:billswap\\app.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+      "AbsoluteMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|d:\\github\\billingswap\\billswap\\addbrand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{B562DFBD-7536-4615-93E1-433475E1B559}|BillSwap\\BillSwap.csproj|solutionrelative:billswap\\addbrand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     }
   ],
   "DocumentGroupContainers": [
@@ -42,7 +46,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
@@ -58,104 +62,116 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "CompCr.cs",
-              "DocumentMoniker": "D:\\GitHub\\BillingSwap\\BillSwap\\CompCr.cs",
-              "RelativeDocumentMoniker": "BillSwap\\CompCr.cs",
-              "ToolTip": "D:\\GitHub\\BillingSwap\\BillSwap\\CompCr.cs",
-              "RelativeToolTip": "BillSwap\\CompCr.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAAAACMAAAAiAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-09T13:24:13.238Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "CompCr.cs [Design]",
-              "DocumentMoniker": "D:\\GitHub\\BillingSwap\\BillSwap\\CompCr.cs",
-              "RelativeDocumentMoniker": "BillSwap\\CompCr.cs",
-              "ToolTip": "D:\\GitHub\\BillingSwap\\BillSwap\\CompCr.cs [Design]",
-              "RelativeToolTip": "BillSwap\\CompCr.cs [Design]",
+              "Title": "AddProducts.cs [Design]",
+              "DocumentMoniker": "D:\\GitHub\\BillingSwap\\BillSwap\\AddProducts.cs",
+              "RelativeDocumentMoniker": "BillSwap\\AddProducts.cs",
+              "ToolTip": "D:\\GitHub\\BillingSwap\\BillSwap\\AddProducts.cs [Design]",
+              "RelativeToolTip": "BillSwap\\AddProducts.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-09T13:24:10.822Z",
+              "WhenOpened": "2025-09-10T13:23:03.449Z",
               "EditorCaption": " [Design]"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Sales.cs [Design]",
-              "DocumentMoniker": "D:\\GitHub\\BillingSwap\\BillSwap\\Sales.cs",
-              "RelativeDocumentMoniker": "BillSwap\\Sales.cs",
-              "ToolTip": "D:\\GitHub\\BillingSwap\\BillSwap\\Sales.cs [Design]",
-              "RelativeToolTip": "BillSwap\\Sales.cs [Design]",
+              "DocumentIndex": 2,
+              "Title": "AddGroup.cs [Design]",
+              "DocumentMoniker": "D:\\GitHub\\BillingSwap\\BillSwap\\AddGroup.cs",
+              "RelativeDocumentMoniker": "BillSwap\\AddGroup.cs",
+              "ToolTip": "D:\\GitHub\\BillingSwap\\BillSwap\\AddGroup.cs [Design]",
+              "RelativeToolTip": "BillSwap\\AddGroup.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-09T12:39:07.136Z",
+              "WhenOpened": "2025-09-10T13:19:19.21Z",
               "EditorCaption": " [Design]"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "App.config",
-              "DocumentMoniker": "D:\\GitHub\\BillingSwap\\BillSwap\\App.config",
-              "RelativeDocumentMoniker": "BillSwap\\App.config",
-              "ToolTip": "D:\\GitHub\\BillingSwap\\BillSwap\\App.config",
-              "RelativeToolTip": "BillSwap\\App.config",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
-              "WhenOpened": "2025-09-09T12:27:58.27Z",
+              "DocumentIndex": 1,
+              "Title": "AddProducts.cs",
+              "DocumentMoniker": "D:\\GitHub\\BillingSwap\\BillSwap\\AddProducts.cs",
+              "RelativeDocumentMoniker": "BillSwap\\AddProducts.cs",
+              "ToolTip": "D:\\GitHub\\BillingSwap\\BillSwap\\AddProducts.cs",
+              "RelativeToolTip": "BillSwap\\AddProducts.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-10T13:12:23.788Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "LogIN.Designer.cs",
-              "DocumentMoniker": "D:\\GitHub\\BillingSwap\\BillSwap\\LogIN.Designer.cs",
-              "RelativeDocumentMoniker": "BillSwap\\LogIN.Designer.cs",
-              "ToolTip": "D:\\GitHub\\BillingSwap\\BillSwap\\LogIN.Designer.cs",
-              "RelativeToolTip": "BillSwap\\LogIN.Designer.cs",
-              "ViewState": "AgIAAG8BAAAAAAAAAAAEwHsBAAAPAAAAAAAAAA==",
+              "DocumentIndex": 4,
+              "Title": "AddGroup.Designer.cs",
+              "DocumentMoniker": "D:\\GitHub\\BillingSwap\\BillSwap\\AddGroup.Designer.cs",
+              "RelativeDocumentMoniker": "BillSwap\\AddGroup.Designer.cs",
+              "ToolTip": "D:\\GitHub\\BillingSwap\\BillSwap\\AddGroup.Designer.cs",
+              "RelativeToolTip": "BillSwap\\AddGroup.Designer.cs",
+              "ViewState": "AgIAAHcBAAAAAAAAAAAjwH0BAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-09T09:59:19.934Z",
+              "WhenOpened": "2025-09-10T12:46:11.702Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
+              "Title": "AddGroup.cs",
+              "DocumentMoniker": "D:\\GitHub\\BillingSwap\\BillSwap\\AddGroup.cs",
+              "RelativeDocumentMoniker": "BillSwap\\AddGroup.cs",
+              "ToolTip": "D:\\GitHub\\BillingSwap\\BillSwap\\AddGroup.cs",
+              "RelativeToolTip": "BillSwap\\AddGroup.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAuwB8AAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-10T11:55:58.26Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "LogIN.cs",
+              "DocumentMoniker": "D:\\GitHub\\BillingSwap\\BillSwap\\LogIN.cs",
+              "RelativeDocumentMoniker": "BillSwap\\LogIN.cs",
+              "ToolTip": "D:\\GitHub\\BillingSwap\\BillSwap\\LogIN.cs",
+              "RelativeToolTip": "BillSwap\\LogIN.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAACoAAABLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-10T11:46:32.097Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
               "Title": "LogIN.cs [Design]",
               "DocumentMoniker": "D:\\GitHub\\BillingSwap\\BillSwap\\LogIN.cs",
               "RelativeDocumentMoniker": "BillSwap\\LogIN.cs",
               "ToolTip": "D:\\GitHub\\BillingSwap\\BillSwap\\LogIN.cs [Design]",
               "RelativeToolTip": "BillSwap\\LogIN.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-09T09:53:12.715Z",
+              "WhenOpened": "2025-09-10T11:46:30.122Z",
               "EditorCaption": " [Design]"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Sales.cs",
-              "DocumentMoniker": "D:\\GitHub\\BillingSwap\\BillSwap\\Sales.cs",
-              "RelativeDocumentMoniker": "BillSwap\\Sales.cs",
-              "ToolTip": "D:\\GitHub\\BillingSwap\\BillSwap\\Sales.cs",
-              "RelativeToolTip": "BillSwap\\Sales.cs",
-              "ViewState": "AgIAAH4BAAAAAAAAAAAAAJABAAAdAAAAAAAAAA==",
+              "DocumentIndex": 5,
+              "Title": "AddBrand.cs",
+              "DocumentMoniker": "D:\\GitHub\\BillingSwap\\BillSwap\\AddBrand.cs",
+              "RelativeDocumentMoniker": "BillSwap\\AddBrand.cs",
+              "ToolTip": "D:\\GitHub\\BillingSwap\\BillSwap\\AddBrand.cs",
+              "RelativeToolTip": "BillSwap\\AddBrand.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAtwC0AAACvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-09T09:49:45.506Z",
+              "WhenOpened": "2025-09-10T11:43:06.267Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "LogIN.cs",
-              "DocumentMoniker": "D:\\GitHub\\BillingSwap\\BillSwap\\LogIN.cs",
-              "RelativeDocumentMoniker": "BillSwap\\LogIN.cs",
-              "ToolTip": "D:\\GitHub\\BillingSwap\\BillSwap\\LogIN.cs",
-              "RelativeToolTip": "BillSwap\\LogIN.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAB0AAAAAAAAAA==",
+              "DocumentIndex": 8,
+              "Title": "AddBrand.cs [Design]",
+              "DocumentMoniker": "D:\\GitHub\\BillingSwap\\BillSwap\\AddBrand.cs",
+              "RelativeDocumentMoniker": "BillSwap\\AddBrand.cs",
+              "ToolTip": "D:\\GitHub\\BillingSwap\\BillSwap\\AddBrand.cs [Design]",
+              "RelativeToolTip": "BillSwap\\AddBrand.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-09T07:06:02.719Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-10T11:43:04.03Z",
+              "EditorCaption": " [Design]"
             }
           ]
         }

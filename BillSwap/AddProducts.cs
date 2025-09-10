@@ -15,12 +15,17 @@ using System.Windows.Forms;
 namespace BillSwap
 {
     public partial class AddProducts : Form
-    {        
+    {
+        private int userId;
+        private string userName;
+        private int comId;
         SqlConnection Rinn = new SqlConnection(ConfigurationManager.ConnectionStrings["MyConStr"].ConnectionString);
         public AddProducts()
         {
-
             InitializeComponent();
+            userId = SessionData.UserId;
+            userName = SessionData.UserName;
+            comId = SessionData.comId;
             GetGroupDDL();
             GetBrandDDL();
             GetUnitsDDL();
@@ -117,20 +122,22 @@ namespace BillSwap
         {
             try
             {
-                
-                string qwe = "select BrandID,BrandName from tblBrand WHERE sts = 1";
-                SqlCommand cmd = new SqlCommand(qwe, Rinn);
-                SqlDataAdapter da = new SqlDataAdapter(cmd);
+                string query = "SELECT brandId, brandName FROM tblBrands Where Status=1 ORDER BY brandName";
+                SqlDataAdapter da = new SqlDataAdapter(query, Rinn);
                 DataTable dt = new DataTable();
                 da.Fill(dt);
+                DataRow dr = dt.NewRow();
+                dr["brandId"] = 0;
+                dr["brandName"] = "Select Brand";
+                dt.Rows.InsertAt(dr, 0);
                 ddlBrand.DataSource = dt;
-                ddlBrand.DisplayMember = "BrandName";
-                ddlBrand.ValueMember = "BrandID";
-                
+                ddlBrand.DisplayMember = "brandName";
+                ddlBrand.ValueMember = "brandId";
+                ddlBrand.SelectedIndex = 0;
             }
-            catch (Exception ex)
+            catch (Exception Ex)
             {
-                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(Ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

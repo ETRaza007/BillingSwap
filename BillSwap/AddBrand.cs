@@ -19,17 +19,23 @@ namespace BillSwap
 {
     public partial class AddBrand : Form
     {
+        private int userId;
+        private string userName;
+        private int comId;
         SqlConnection Rinn = new SqlConnection(ConfigurationManager.ConnectionStrings["MyConStr"].ConnectionString);
         public AddBrand()
         {
             InitializeComponent();
+            userId = SessionData.UserId;
+            userName = SessionData.UserName;
+            comId = SessionData.comId;
         }
 
         private void AddBrand_Load(object sender, EventArgs e)
         {
 
             getbrand();
-            dataGridView1.Columns["BrandId"].Visible = false;
+            dataGridView1.Columns["brandId"].Visible = false;
             dataGridView1.CellFormatting += dataGridView1_CellFormatting;
         }
 
@@ -37,7 +43,7 @@ namespace BillSwap
         {
             try
             {
-                string qiz = "select ROW_NUMBER() over (order by BrandId) as [S.No],BrandId,BrandName as Name,CAST(sts as int) as Status from tblBrand";
+                string qiz = "SELECT ROW_NUMBER() OVER (ORDER BY brandId) AS [S.No],brandId, BrandName AS Name,CASE WHEN Status = 1 THEN 'Active' ELSE 'Inactive' END as Status FROM tblBrands;";
                 SqlCommand dd = new SqlCommand(qiz, Rinn);
                 SqlDataAdapter da = new SqlDataAdapter(dd);
                 DataTable dt = new DataTable();
@@ -75,17 +81,16 @@ namespace BillSwap
         {
             if (dataGridView1.Columns[e.ColumnIndex].Name == "Status" && e.Value != null)
             {
-                if (e.Value.ToString() == "1")
+                if (e.Value.ToString() == "Active")
                 {
-                    e.Value = "Active";
                     e.CellStyle.ForeColor = Color.Green;
                 }
-                else
+                else if (e.Value.ToString() == "Inactive")
                 {
-                    e.Value = "Inactive";
                     e.CellStyle.ForeColor = Color.Red;
                 }
             }
+
         }
 
         private void btnadd_Click(object sender, EventArgs e)
@@ -102,7 +107,7 @@ namespace BillSwap
                     else
                     {
                         Rinn.Open();
-                        SqlCommand cmd = new SqlCommand("Select * from tblBrand Where BrandName = '" + txtbrand.Text.Trim() + "' And sts=1",Rinn);
+                        SqlCommand cmd = new SqlCommand("Select * from tblBrands Where brandName = '" + txtbrand.Text.Trim() + "'",Rinn);
                         SqlDataAdapter da = new SqlDataAdapter(cmd);
                         DataTable dt = new DataTable();
                         da.Fill(dt);
@@ -112,7 +117,7 @@ namespace BillSwap
                         }
                         else
                         {
-                            string Query = "insert into tblBrand (BrandName,CreatedDate,Createdby,sts) values ('" + txtbrand.Text.Trim() + "',GETDATE(),'Owner','1')";
+                            string Query = "insert into tblBrands (brandName,CompId,CreateDate,CreatedBy) values ('" + txtbrand.Text.Trim() + "','" + comId + "',GETDATE(),'" + userName + "')";
                             SqlCommand md = new SqlCommand(Query, Rinn);
                             int i = md.ExecuteNonQuery();
 
@@ -143,7 +148,7 @@ namespace BillSwap
                 try
                 {
                     Rinn.Open();
-                    string Query = "Update tblBrand set BrandName='" + txtbrand.Text.Trim() + "' ,ModifierName='Owner' ,ModifierDate=GETDATE() where BrandId= '" + BrandIDlbl.Text + "'";
+                    string Query = "Update tblBrands set brandName='" + txtbrand.Text.Trim() + "' ,ModifierName='" + userName + "' ,ModifierDate=GETDATE() where brandId= '" + BrandIDlbl.Text + "'";
                     SqlCommand md = new SqlCommand(Query, Rinn);
                     int i = md.ExecuteNonQuery();
 
@@ -152,6 +157,7 @@ namespace BillSwap
                         MessageBox.Show("Brand Updated Success", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         getbrand();
                         txtbrand.Text = string.Empty;
+                        btnadd.Text = "Add";
                     }
                     else
                     {
@@ -183,7 +189,7 @@ namespace BillSwap
                 if (DialogResult.Yes == MessageBox.Show("Do you want to Delete This Product ??", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question))
                 {
                     Rinn.Open();
-                    string Query = "Update tblBrand set sts='0' where BrandId= '" + BrandIDlbl.Text + "'";
+                    string Query = "Update tblBrands set Stats='0' where brandId= '" + BrandIDlbl.Text + "'";
                     SqlCommand md = new SqlCommand(Query, Rinn);
                     int i = md.ExecuteNonQuery();
 
@@ -210,7 +216,7 @@ namespace BillSwap
         {
             if (e.RowIndex >= 0)
             {
-                int brandid = Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["BrandId"].Value);
+                int brandid = Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells["brandId"].Value);
 
                 if (dataGridView1.Columns[e.ColumnIndex].Name == "Edit")
                 {
@@ -224,7 +230,7 @@ namespace BillSwap
                         if (DialogResult.Yes == MessageBox.Show("Do you want to Delete This Product ??", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question))
                         {
                             Rinn.Open();
-                            string Query = "Update tblBrand set sts='0' where BrandId= '" + BrandIDlbl.Text + "'";
+                            string Query = "Update tblBrands set Status='0' where brandId= '" + BrandIDlbl.Text + "'";
                             SqlCommand md = new SqlCommand(Query, Rinn);
                             int i = md.ExecuteNonQuery();
 
@@ -259,14 +265,14 @@ namespace BillSwap
             try
             {
                 Rinn.Open();
-                string query = "select BrandId,BrandName from tblBrand Where BrandID = @brandid";
+                string query = "select BrandId,BrandName from tblBrands Where BrandID = @brandid";
                 SqlCommand cmd = new SqlCommand(query, Rinn);
                 cmd.Parameters.AddWithValue("@brandid", brandid);
 
                 SqlDataReader drt = cmd.ExecuteReader();
                 if (drt.Read())
                 {
-                    BrandIDlbl.Text = drt["BrandId"].ToString();
+                    BrandIDlbl.Text = drt["brandId"].ToString();
                     txtbrand.Text = drt["BrandName"].ToString();
                 }
                 btnadd.Text = "Update";

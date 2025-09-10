@@ -27,21 +27,25 @@ namespace BillSwap
 
         private void DDLState()
         {
-            ddlstate.SelectedIndexChanged -= ddlstate_SelectedIndexChanged; 
+            ddlstate.SelectedIndexChanged -= ddlstate_SelectedIndexChanged;
             string query = "SELECT StateId, StateName FROM tblStates ORDER BY StateName";
             SqlDataAdapter da = new SqlDataAdapter(query, Rinn);
             DataTable dt = new DataTable();
             da.Fill(dt);
+            DataRow dr = dt.NewRow();
+            dr["StateId"] = 0;
+            dr["StateName"] = "Select State";
+            dt.Rows.InsertAt(dr, 0);
             ddlstate.DataSource = dt;
             ddlstate.DisplayMember = "StateName";
             ddlstate.ValueMember = "StateId";
-            ddlstate.SelectedIndex = -1;
-            ddlstate.SelectedIndexChanged += ddlstate_SelectedIndexChanged; 
+            ddlstate.SelectedIndex = 0;
+            ddlstate.SelectedIndexChanged += ddlstate_SelectedIndexChanged;
         }
 
         private void ddlstate_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (ddlstate.SelectedIndex != -1 && ddlstate.SelectedValue != null)
+            if (ddlstate.Text != "Select State" && ddlstate.SelectedValue != null)
             {
                 int stateId;
                 if (ddlstate.SelectedValue is int)
@@ -51,8 +55,8 @@ namespace BillSwap
                 else
                 {
                     stateId = Convert.ToInt32(ddlstate.SelectedValue.ToString());
-                }                   
-                string query = "SELECT DistrictId, DistrictName FROM tblDistricts WHERE StateId='"+ stateId + "' ORDER BY DistrictName";
+                }
+                string query = "SELECT DistrictId, DistrictName FROM tblDistricts WHERE StateId='" + stateId + "' ORDER BY DistrictName";
                 SqlCommand cmd = new SqlCommand(query, Rinn);
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
                 DataTable dt = new DataTable();
@@ -60,7 +64,7 @@ namespace BillSwap
                 ddlcity.DataSource = dt;
                 ddlcity.DisplayMember = "DistrictName";
                 ddlcity.ValueMember = "DistrictId";
-                ddlcity.SelectedIndex = -1;
+                ddlcity.Text = "Select District";
             }
         }
 
@@ -83,15 +87,18 @@ namespace BillSwap
                 else
                 {
                     Rinn.Open();
-                    string query = "SELECT Username, Password, Fullname FROM AdminLogin WHERE Username = '" + txtuser.Text.Trim() + "' AND Password = '" + txtpass.Text.Trim() + "'";
+                    string query = "select a.UserId,a.PersonName,a.EmailID,a.Pasword,a.ComId,r.ComName FROM tblAdminInfo AS a LEFT JOIN TblComRegistration AS r ON a.ComId = r.ComId Where EmailID='" + txtuser.Text.Trim() + "' And Pasword='" + txtpass.Text.Trim() + "'";
                     SqlCommand cmd = new SqlCommand(query, Rinn);
                     SqlDataAdapter da = new SqlDataAdapter(cmd);
                     DataTable dt = new DataTable();
                     da.Fill(dt);
                     if (dt.Rows.Count > 0)
                     {
-                        MessageBox.Show($"Login Successfully..!! Welcome Back " + dt.Rows[0]["Fullname"].ToString(), "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show($"Login Successfully..!! Welcome Back " + dt.Rows[0]["PersonName"].ToString(), "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         _speech.SpeakAsync($"Login successful. Welcome to SwapDigital Billing software ");
+                        SessionData.UserId = Convert.ToInt32(dt.Rows[0]["UserId"].ToString());
+                        SessionData.UserName = dt.Rows[0]["PersonName"].ToString().ToString();
+                        SessionData.comId = Convert.ToInt32(dt.Rows[0]["ComId"].ToString());
                         DashboardNew objj = new DashboardNew();
                         objj.Show();
                         this.Hide();
@@ -114,7 +121,7 @@ namespace BillSwap
         private void Form1_Load(object sender, EventArgs e)
         {
             txtpass.Text = "123";
-            txtuser.Text = "raza";
+            txtuser.Text = "Test333@gmail.com";
             _speech = new SpeechHelper(volume: 100, rate: 0); // rate -3..+3 is comfy
             _speech.SetVoiceByGender(VoiceGender.Female);
         }
@@ -183,9 +190,19 @@ namespace BillSwap
                         if (i > 0)
                         {
                             MessageBox.Show("Your Registration is SuccessFully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            CompCr objj = new CompCr();
-                            objj.Show();
-                            this.Hide();
+                            string chk = "select UserId,PersonName,EmailID,Pasword from tblAdminInfo Where EmailID ='" + Txtemail.Text.Trim() + "'";
+                            SqlCommand dmc = new SqlCommand(chk, Rinn);
+                            SqlDataAdapter daa = new SqlDataAdapter(dmc);
+                            DataTable dtt = new DataTable();
+                            daa.Fill(dtt);
+                            if (dtt.Rows.Count > 0)
+                            {
+                                SessionData.UserId = Convert.ToInt32(dtt.Rows[0]["UserId"].ToString());
+                                SessionData.UserName = dtt.Rows[0]["PersonName"].ToString().ToString();
+                                CompCr objj = new CompCr();
+                                objj.Show();
+                                this.Hide();
+                            }
                         }
                         else
                         {
@@ -196,7 +213,6 @@ namespace BillSwap
                     {
                         MessageBox.Show(Ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
-
                 }
             }
             catch (Exception Ex)

@@ -140,6 +140,7 @@
     <Compile Include="Sales.Designer.cs">
       <DependentUpon>Sales.cs</DependentUpon>
     </Compile>
+    <Compile Include="SessionData.cs" />
     <Compile Include="SpeechHelper.cs" />
     <Compile Include="Supplier.cs">
       <SubType>Form</SubType>

@@ -31,6 +31,7 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DashboardNew));
             this.panel1 = new System.Windows.Forms.Panel();
+            this.lblwelcom = new System.Windows.Forms.Label();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
             this.btnhum = new System.Windows.Forms.PictureBox();
@@ -95,6 +96,7 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.White;
+            this.panel1.Controls.Add(this.lblwelcom);
             this.panel1.Controls.Add(this.pictureBox2);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.btnhum);
@@ -103,6 +105,16 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1280, 45);
             this.panel1.TabIndex = 0;
+            // 
+            // lblwelcom
+            // 
+            this.lblwelcom.AutoSize = true;
+            this.lblwelcom.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblwelcom.Location = new System.Drawing.Point(877, 11);
+            this.lblwelcom.Name = "lblwelcom";
+            this.lblwelcom.Size = new System.Drawing.Size(102, 28);
+            this.lblwelcom.TabIndex = 3;
+            this.lblwelcom.Text = "Welcome :";
             // 
             // pictureBox2
             // 
@@ -643,5 +655,6 @@
         private System.Windows.Forms.Panel panel25;
         private System.Windows.Forms.Button btnsales;
         private System.Windows.Forms.Button button9;
+        private System.Windows.Forms.Label lblwelcom;
     }
 }

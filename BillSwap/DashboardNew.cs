@@ -8,11 +8,15 @@ using System.Media;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace BillSwap
 {
     public partial class DashboardNew: Form
     {
+        private int userId;
+        private string userName;
+        private int comId;
         DashBoardN Dashnew;
         AddGroup Cates;
         AddProducts product;
@@ -24,6 +28,9 @@ namespace BillSwap
         public DashboardNew()
         {
             InitializeComponent();
+            userId = SessionData.UserId;
+            userName = SessionData.UserName;
+            comId = SessionData.comId;
         }
 
         private void DashboardNew_Load(object sender, EventArgs e)
@@ -40,6 +47,7 @@ namespace BillSwap
             {
                 Dashnew.Activate();
             }
+            lblwelcom.Text = $"Welcome, {userName} ! Today is {DateTime.Now:dd MMM yyyy hh:mm tt}";
         }
         bool menuExpand = false;
         private void menuTransition_Tick(object sender, EventArgs e)
@@ -213,13 +221,9 @@ namespace BillSwap
 
         private void BtnLogout_Click(object sender, EventArgs e)
         {
-            if (DialogResult.Yes == MessageBox.Show("Do you want to log out?",
-                                          "Confirmation",
-                                          MessageBoxButtons.YesNo,
-                                          MessageBoxIcon.Question))
+            if (DialogResult.Yes == MessageBox.Show("Do you want to log out?","Confirmation",MessageBoxButtons.YesNo,MessageBoxIcon.Question))
             {
-
-                this.Hide();  // hide current form (Dashboard)
+                this.Hide(); 
                 LogIN login = new LogIN();
                 login.Show();
             }
@@ -244,8 +248,6 @@ namespace BillSwap
         {
             brand = null;
         }
-
-       
 
         private void btnsupplier_Click(object sender, EventArgs e)
         {
@@ -273,18 +275,6 @@ namespace BillSwap
             sales = null;
         }        
 
-       
-
-        private void button3_Click(object sender, EventArgs e)
-        {
-           
-        }
-
-        private void button11_Click(object sender, EventArgs e)
-        {
-           
-        }
-
         private void btnpuchase_Click(object sender, EventArgs e)
         {
             if (purchases == null)
@@ -301,22 +291,6 @@ namespace BillSwap
             }
         }
 
-        private void Searchpuchase_Click(object sender, EventArgs e)
-        {
-          
-        }
-        private void mgtproduct_FormClosed(object sender, FormClosedEventArgs e)
-        {
-           
-        }
-
-        private void Searchsupply_Click(object sender, EventArgs e)
-        {
-           
-            
-        }
-
-       
         private void btnsales_Click(object sender, EventArgs e)
         {
             if (sales == null)
@@ -333,16 +307,6 @@ namespace BillSwap
             }
         }
 
-        
-
-        private void searchsales_Click(object sender, EventArgs e)
-        {
-
-        }
-       
-
-       
-       
         private void CloseMaster()
         {
             if (menuExpand)

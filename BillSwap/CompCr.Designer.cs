@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CompCr));
             this.panel1 = new System.Windows.Forms.Panel();
+            this.pictureClose = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.btnCreate = new System.Windows.Forms.Button();
@@ -37,7 +38,7 @@
             this.label9 = new System.Windows.Forms.Label();
             this.ddlcity = new System.Windows.Forms.ComboBox();
             this.ddlstate = new System.Windows.Forms.ComboBox();
-            this.textBox5 = new System.Windows.Forms.TextBox();
+            this.txtcuntry = new System.Windows.Forms.TextBox();
             this.txtpin = new System.Windows.Forms.TextBox();
             this.txtaddress = new System.Windows.Forms.TextBox();
             this.txtCompany = new System.Windows.Forms.TextBox();
@@ -49,10 +50,10 @@
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.pictureClose = new System.Windows.Forms.PictureBox();
+            this.lblcom = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
-            this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureClose)).BeginInit();
+            this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -67,6 +68,18 @@
             this.panel1.Size = new System.Drawing.Size(570, 72);
             this.panel1.TabIndex = 3;
             // 
+            // pictureClose
+            // 
+            this.pictureClose.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
+            this.pictureClose.Image = global::BillSwap.Properties.Resources.icons8_close_24;
+            this.pictureClose.Location = new System.Drawing.Point(516, 15);
+            this.pictureClose.Name = "pictureClose";
+            this.pictureClose.Size = new System.Drawing.Size(35, 35);
+            this.pictureClose.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureClose.TabIndex = 10;
+            this.pictureClose.TabStop = false;
+            this.pictureClose.Click += new System.EventHandler(this.pictureClose_Click);
+            // 
             // label1
             // 
             this.label1.AutoSize = true;
@@ -80,12 +93,13 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.lblcom);
             this.groupBox1.Controls.Add(this.btnCreate);
             this.groupBox1.Controls.Add(this.dateFY);
             this.groupBox1.Controls.Add(this.label9);
             this.groupBox1.Controls.Add(this.ddlcity);
             this.groupBox1.Controls.Add(this.ddlstate);
-            this.groupBox1.Controls.Add(this.textBox5);
+            this.groupBox1.Controls.Add(this.txtcuntry);
             this.groupBox1.Controls.Add(this.txtpin);
             this.groupBox1.Controls.Add(this.txtaddress);
             this.groupBox1.Controls.Add(this.txtCompany);
@@ -153,16 +167,16 @@
             this.ddlstate.Size = new System.Drawing.Size(220, 31);
             this.ddlstate.TabIndex = 39;
             // 
-            // textBox5
+            // txtcuntry
             // 
-            this.textBox5.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox5.Location = new System.Drawing.Point(279, 322);
-            this.textBox5.Name = "textBox5";
-            this.textBox5.ReadOnly = true;
-            this.textBox5.Size = new System.Drawing.Size(220, 30);
-            this.textBox5.TabIndex = 38;
-            this.textBox5.Text = "India";
-            this.textBox5.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtcuntry.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtcuntry.Location = new System.Drawing.Point(279, 322);
+            this.txtcuntry.Name = "txtcuntry";
+            this.txtcuntry.ReadOnly = true;
+            this.txtcuntry.Size = new System.Drawing.Size(220, 30);
+            this.txtcuntry.TabIndex = 38;
+            this.txtcuntry.Text = "India";
+            this.txtcuntry.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // txtpin
             // 
@@ -188,6 +202,7 @@
             this.txtCompany.Name = "txtCompany";
             this.txtCompany.Size = new System.Drawing.Size(478, 30);
             this.txtCompany.TabIndex = 35;
+            this.txtCompany.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // txtGSTIN
             // 
@@ -268,17 +283,15 @@
             this.label2.TabIndex = 27;
             this.label2.Text = "GSTIN";
             // 
-            // pictureClose
+            // lblcom
             // 
-            this.pictureClose.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
-            this.pictureClose.Image = global::BillSwap.Properties.Resources.icons8_close_24;
-            this.pictureClose.Location = new System.Drawing.Point(516, 15);
-            this.pictureClose.Name = "pictureClose";
-            this.pictureClose.Size = new System.Drawing.Size(35, 35);
-            this.pictureClose.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureClose.TabIndex = 10;
-            this.pictureClose.TabStop = false;
-            this.pictureClose.Click += new System.EventHandler(this.pictureClose_Click);
+            this.lblcom.AutoSize = true;
+            this.lblcom.Location = new System.Drawing.Point(42, 509);
+            this.lblcom.Name = "lblcom";
+            this.lblcom.Size = new System.Drawing.Size(23, 28);
+            this.lblcom.TabIndex = 45;
+            this.lblcom.Text = "0";
+            this.lblcom.Visible = false;
             // 
             // CompCr
             // 
@@ -296,9 +309,9 @@
             this.Text = "CompCr";
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureClose)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureClose)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -310,7 +323,7 @@
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.ComboBox ddlcity;
         private System.Windows.Forms.ComboBox ddlstate;
-        private System.Windows.Forms.TextBox textBox5;
+        private System.Windows.Forms.TextBox txtcuntry;
         private System.Windows.Forms.TextBox txtpin;
         private System.Windows.Forms.TextBox txtaddress;
         private System.Windows.Forms.TextBox txtCompany;
@@ -326,5 +339,6 @@
         private System.Windows.Forms.Button btnCreate;
         private System.Windows.Forms.DateTimePicker dateFY;
         private System.Windows.Forms.PictureBox pictureClose;
+        private System.Windows.Forms.Label lblcom;
     }
 }
