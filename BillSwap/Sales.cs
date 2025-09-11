@@ -12,12 +12,18 @@ using System.Windows.Forms;
 
 namespace BillSwap
 {
-    public partial class Sales: Form
+    public partial class Sales : Form
     {
+        private int userId;
+        private string userName;
+        private int comId;
         SqlConnection Rinn = new SqlConnection(ConfigurationManager.ConnectionStrings["MyConStr"].ConnectionString);
         public Sales()
         {
             InitializeComponent();
+            userId = SessionData.UserId;
+            userName = SessionData.UserName;
+            comId = SessionData.comId;
             txtquantity.TextChanged += (s, e) => CalculateTotal();
             txtsale.TextChanged += (s, e) => CalculateTotal();
             txtdiscount.TextChanged += (s, e) => CalculateTotal();
@@ -34,11 +40,11 @@ namespace BillSwap
             ddlstate.Text = "Select States";
             GetSupplierDDL();
             GetItemDDL();
-            ddlCustmer.Visible = true; 
+            ddlCustmer.Visible = true;
             txtCustomer.Visible = false;
-            GetInvoiceDEtails();
+            //GetInvoiceDEtails();
             Getinvoice.CellFormatting += Getinvoice_CellFormatting;
-            Getinvoice.Columns["SIID"].Visible = false;
+            //Getinvoice.Columns["SIID"].Visible = false;
         }
 
         private void Getinvoice_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -84,30 +90,50 @@ namespace BillSwap
         {
             try
             {
-                string qrry = "Select * from tblStates";
-                SqlCommand ff = new SqlCommand(qrry, Rinn);
-                SqlDataAdapter da = new SqlDataAdapter(ff);
+                string query = "SELECT StateId, StateName FROM tblStates ORDER BY StateName";
+                SqlDataAdapter da = new SqlDataAdapter(query, Rinn);
                 DataTable dt = new DataTable();
                 da.Fill(dt);
+                DataRow dr = dt.NewRow();
+                dr["StateId"] = 0;
+                dr["StateName"] = "Select State";
+                dt.Rows.InsertAt(dr, 0);
                 ddlstate.DataSource = dt;
                 ddlstate.DisplayMember = "StateName";
                 ddlstate.ValueMember = "StateId";
+                ddlstate.SelectedIndex = 0;
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-}
+            finally
+            {
+                if (Rinn.State == ConnectionState.Open)
+                    Rinn.Close();
+            }
+        }
 
         private string GenerateGSTInvoiceNo()
         {
             string invoiceNo = "GSTINV-0001";
-            string query = "SELECT ISNULL(MAX(CAST(SUBSTRING(InvoiceNumber,10,LEN(InvoiceNumber))AS INT)),0) +1 FROM TBLSALEINVOICE";
-            Rinn.Open();
-            SqlCommand cmd = new SqlCommand(query, Rinn);
-            int nextNumber = Convert.ToInt32(cmd.ExecuteScalar());
-            invoiceNo = "GSTINV-" + nextNumber.ToString("D4");
-            Rinn.Close();
+            try
+            {
+                Rinn.Open();
+                string query = "SELECT ISNULL(MAX(CAST(SUBSTRING(InvoiceNumber,10,LEN(InvoiceNumber)) AS INT)),0) + 1 FROM TBLSALEINVOICE";
+                SqlCommand cmd = new SqlCommand(query, Rinn);
+                int nextNumber = Convert.ToInt32(cmd.ExecuteScalar());
+                invoiceNo = "GSTINV-" + nextNumber.ToString("D4");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error generating invoice number: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (Rinn.State == ConnectionState.Open)
+                    Rinn.Close();
+            }
             return invoiceNo;
         }
 
@@ -119,6 +145,10 @@ namespace BillSwap
                 ddlCustmer.Visible = false;
                 cbClient.Checked = false;
                 lblcustmer.Text = "Customer Name";
+                txtCustomer.Text = string.Empty;
+                txtContact.Text = string.Empty;
+                txtaddress.Text = string.Empty;
+                txtcustGSTIN.Text = string.Empty;
             }
         }
 
@@ -130,6 +160,10 @@ namespace BillSwap
                 txtCustomer.Visible = false;
                 cbCash.Checked = false;
                 lblcustmer.Text = "Client Name";
+                txtCustomer.Text = string.Empty;
+                txtContact.Text = string.Empty;
+                txtaddress.Text = string.Empty;
+                txtcustGSTIN.Text = string.Empty;
             }
         }
 
@@ -137,25 +171,28 @@ namespace BillSwap
         {
             try
             {
-            string supplier = "SELECT SupID, CompName FROM TblSuppliers WHERE sts=1";
-            SqlCommand cmd = new SqlCommand(supplier, Rinn);
-            SqlDataAdapter da = new SqlDataAdapter(cmd);
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-            DataRow newRow = dt.NewRow();
-            newRow["SupID"] = 0;
-            newRow["CompName"] = "Select Client";
-            dt.Rows.InsertAt(newRow, 0);
-
-            ddlCustmer.DataSource = dt;
-            ddlCustmer.DisplayMember = "CompName";
-            ddlCustmer.ValueMember = "SupID";
-
-            ddlCustmer.SelectedIndex = 0;
+                string supplier = "SELECT SupID, CompName FROM TblSuppliers WHERE CompId='" + comId + "' And Status=1";
+                SqlCommand cmd = new SqlCommand(supplier, Rinn);
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                DataRow newRow = dt.NewRow();
+                newRow["SupID"] = 0;
+                newRow["CompName"] = "Select Client";
+                dt.Rows.InsertAt(newRow, 0);
+                ddlCustmer.DataSource = dt;
+                ddlCustmer.DisplayMember = "CompName";
+                ddlCustmer.ValueMember = "SupID";
+                ddlCustmer.SelectedIndex = 0;
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (Rinn.State == ConnectionState.Open)
+                    Rinn.Close();
             }
         }
 
@@ -163,25 +200,23 @@ namespace BillSwap
         {
             try
             {
-                string unit = "select UnitId,UnitName from tblunit Where sts=1";
-                SqlCommand cmd = new SqlCommand(unit, Rinn);
+                string qwe = "select UnitId,UnitName from tblUnits where status=1";
+                SqlCommand cmd = new SqlCommand(qwe, Rinn);
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
                 DataTable dt = new DataTable();
                 da.Fill(dt);
-                DataRow newRow = dt.NewRow();
-                newRow["UnitId"] = 0;
-                newRow["UnitName"] = "Units";
-                dt.Rows.InsertAt(newRow, 0);
-
                 ddlunit.DataSource = dt;
                 ddlunit.DisplayMember = "UnitName";
                 ddlunit.ValueMember = "UnitId";
-
-                ddlunit.SelectedIndex = 0;
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (Rinn.State == ConnectionState.Open)
+                    Rinn.Close();
             }
         }
 
@@ -203,7 +238,7 @@ namespace BillSwap
         {
             try
             {
-                string query = "SELECT PhoneNo, Address, GSTIN FROM TblSuppliers WHERE sts=1 AND SupID=@SupID";
+                string query = "SELECT PhoneNo, Address, GSTIN FROM TblSuppliers WHERE Status=1 AND SupID=@SupID And CompId='" + comId + "'";
                 SqlCommand cmd = new SqlCommand(query, Rinn);
                 cmd.Parameters.AddWithValue("@SupID", supid);
 
@@ -229,17 +264,17 @@ namespace BillSwap
         {
             try
             {
-                string item = "select ProID,ProductNme from tblProduct where status=1";
+                string item = "select ProID,p.brandId,b.brandName,p.GrpId,g.GrpName from tblproduct as p left join tblBrands as b on b.brandId=p.BrandId left join tblGroup as g on g.GrpId=p.GrpId where p.CompId='"+comId+"' And p.Status=1";
                 SqlCommand mm = new SqlCommand(item, Rinn);
                 SqlDataAdapter da = new SqlDataAdapter(mm);
                 DataTable dt = new DataTable();
                 da.Fill(dt);
                 DataRow newRow = dt.NewRow();
                 newRow["ProID"] = 0;
-                newRow["ProductNme"] = "Select Item";
+                newRow["GrpName"] = "Select Items";
                 dt.Rows.InsertAt(newRow, 0);
                 ddlitem.DataSource = dt;
-                ddlitem.DisplayMember = "ProductNme";
+                ddlitem.DisplayMember = "GrpName";
                 ddlitem.ValueMember = "ProID";
                 ddlitem.SelectedIndex = 0;
             }
@@ -247,16 +282,21 @@ namespace BillSwap
             {
                 MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+            finally
+            {
+                if (Rinn.State == ConnectionState.Open)
+                    Rinn.Close();
+            }
         }
 
         private void ddlitem_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (ddlitem.SelectedIndex <= 0)
-            {              
+            {
                 txtquantity.Text = string.Empty;
                 txtsale.Text = string.Empty;
                 txtdiscount.Text = string.Empty;
-                txttax.Text = string.Empty; 
+                txttax.Text = string.Empty;
                 txtCess.Text = string.Empty;
                 txttotal.Text = string.Empty;
                 return;
@@ -271,7 +311,7 @@ namespace BillSwap
             try
             {
                 Rinn.Open();
-                string query = "select ProID,ProductNme,Units,SalePrice,Salediscount,IGST,CESS from tblProduct where status=1 And ProID='"+ itemz + "'";
+                string query = "select ProID,ProductNme,Units,SalePrice,Salediscount,p.IGST,p.CESS from tblproduct as p left join tblBrands as b on b.brandId=p.BrandId left join tblGroup as g on g.GrpId=p.GrpId where p.CompId='" + comId + "' And p.Status=1 And ProID='" + itemz + "'";
                 SqlCommand cmd = new SqlCommand(query, Rinn);
                 SqlDataReader drt = cmd.ExecuteReader();
                 if (drt.Read())
@@ -293,15 +333,141 @@ namespace BillSwap
 
         private void btnsave_Click(object sender, EventArgs e)
         {
+            
+        }
+
+        private void CalculateTotal()
+        {
             try
             {
-                if(ddltype.SelectedIndex == 0 || ddltype.Text == "Select Invoice Type")
+                int quantity = string.IsNullOrWhiteSpace(txtquantity.Text) ? 0 : int.Parse(txtquantity.Text);
+                decimal salePrice = string.IsNullOrWhiteSpace(txtsale.Text) ? 0 : decimal.Parse(txtsale.Text);
+                decimal discount = string.IsNullOrWhiteSpace(txtdiscount.Text) ? 0 : decimal.Parse(txtdiscount.Text);
+                decimal gst = string.IsNullOrWhiteSpace(txttax.Text) ? 0 : decimal.Parse(txttax.Text);
+                decimal gross = quantity * salePrice;
+                decimal discountAmt = gross * (discount / 100);
+                decimal netAfterDiscount = gross - discountAmt;
+                decimal gstAmt = netAfterDiscount * (gst / 100);
+                decimal total = netAfterDiscount + gstAmt;
+                txttotal.Text = total.ToString("0.00");
+            }
+            catch
+            {
+                txttotal.Text = "0.00";
+            }
+        }
+
+        private void ddltype_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddltype.Text == "GST")
+            {
+                string newInvoiceNo = GenerateGSTInvoiceNo();
+                txtInvoicNo.Text = newInvoiceNo;
+            }
+            else if (ddltype.Text == "Non-GST")
+            {
+                string invoice = GenerateNONGSTInvoiceNo();
+                txtInvoicNo.Text = invoice;
+            }
+            else if (ddltype.Text == "Select Invoice Type") 
+            {
+                txtInvoicNo.Text = string.Empty;
+            }
+            else
+            {
+                MessageBox.Show("Please select a valid type", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private string GenerateNONGSTInvoiceNo()
+        {
+            Rinn.Open();
+            string invoice = "INVO-0002";
+            string query = "SELECT ISNULL(MAX(CAST(SUBSTRING(InvoiceNumber,10,LEN(InvoiceNumber))AS INT)),0) +1 FROM TBLSALEINVOICE";
+            SqlCommand cmd = new SqlCommand(query, Rinn);
+            int nxtnumber = Convert.ToInt32(cmd.ExecuteScalar());
+            invoice = "INVO-" + nxtnumber.ToString("D4");
+            Rinn.Close();
+            return invoice;
+        }
+
+        private void GetInvoiceDEtails()
+        {
+            try
+            {
+                string GETinv = "select ROW_NUMBER() over(order by SIID) as [S.No],SIID,InvoiceType as [Invoice Type],Quantity,Units,SalePrices as [Unit Price],salediscount as [Disc(%)],GSTTAX as [TAX(%)],Totalamt as [Net Price],AMTbefTax AS[Amount Before Tax] from tblSaleInvoice Where status = 1";
+                SqlCommand rr = new SqlCommand(GETinv, Rinn);
+                SqlDataAdapter da = new SqlDataAdapter(rr);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                Getinvoice.DataSource = dt;
+                lbltotal.Text = "Total Invoice(s) : " + dt.Rows.Count.ToString();
+                if (Getinvoice.Columns["Edit"] == null)
+                {
+                    DataGridViewButtonColumn btnEdit = new DataGridViewButtonColumn();
+                    btnEdit.HeaderText = "Edit";
+                    btnEdit.Name = "Edit";
+                    btnEdit.Text = "📝";
+                    btnEdit.UseColumnTextForButtonValue = true;
+                    Getinvoice.Columns.Add(btnEdit);
+                }
+
+                if (Getinvoice.Columns["Delete"] == null)
+                {
+                    DataGridViewButtonColumn btnDelete = new DataGridViewButtonColumn();
+                    btnDelete.HeaderText = "Delete";
+                    btnDelete.Name = "Delete";
+                    btnDelete.Text = "🗑️";
+                    btnDelete.UseColumnTextForButtonValue = true;
+                    Getinvoice.Columns.Add(btnDelete);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void Getinvoice_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                int brandid = Convert.ToInt32(Getinvoice.Rows[e.RowIndex].Cells["BrandId"].Value);
+
+                if (Getinvoice.Columns[e.ColumnIndex].Name == "Edit")
+                {
+                    //  LoadINVOICEDetails(Invoiceid);
+                }
+                else if (Getinvoice.Columns[e.ColumnIndex].Name == "Delete")
+                {
+                    try
+                    {
+
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                    finally
+                    {
+                        if (Rinn.State == ConnectionState.Open)
+                            Rinn.Close();
+                    }
+                }
+            }
+        }
+
+        private void btnadd_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (ddltype.SelectedIndex == 0 || ddltype.Text == "Select Invoice Type")
                 {
                     MessageBox.Show("Please Select Invoice Type", "Using Alert", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     ddltype.Focus();
                     return;
                 }
-                if(txtInvoicNo.Text == string.Empty || string.IsNullOrWhiteSpace(txtInvoicNo.Text))
+                if (txtInvoicNo.Text == string.Empty || string.IsNullOrWhiteSpace(txtInvoicNo.Text))
                 {
                     MessageBox.Show("Please Enter Invoice Number", "Using Alert", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtInvoicNo.Focus();
@@ -411,132 +577,11 @@ namespace BillSwap
             {
                 MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-
-        private void CalculateTotal()
-        {
-            try
+            finally
             {
-                int quantity = string.IsNullOrWhiteSpace(txtquantity.Text) ? 0 : int.Parse(txtquantity.Text);
-                decimal salePrice = string.IsNullOrWhiteSpace(txtsale.Text) ? 0 : decimal.Parse(txtsale.Text);
-                decimal discount = string.IsNullOrWhiteSpace(txtdiscount.Text) ? 0 : decimal.Parse(txtdiscount.Text);
-                decimal gst = string.IsNullOrWhiteSpace(txttax.Text) ? 0 : decimal.Parse(txttax.Text);
-                decimal gross = quantity * salePrice; 
-                decimal discountAmt = gross * (discount / 100);
-                decimal netAfterDiscount = gross - discountAmt;
-                decimal gstAmt = netAfterDiscount * (gst / 100);
-                decimal total = netAfterDiscount + gstAmt;
-                txttotal.Text = total.ToString("0.00");
+                if (Rinn.State == ConnectionState.Open)
+                    Rinn.Close();
             }
-            catch
-            {
-                txttotal.Text = "0.00";
-            }
-        }
-
-        private void ddltype_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if(ddltype.Text == "GST")
-            {
-                string newInvoiceNo = GenerateGSTInvoiceNo();
-                txtInvoicNo.Text = newInvoiceNo;
-            }
-            else if (ddltype.Text == "Non-GST")
-            {
-                string invoice = GenerateNONGSTInvoiceNo();
-                txtInvoicNo.Text = invoice;
-            }
-            else if (ddltype.Text == "Select Invoice Type")  // 👈 new condition
-            {
-                txtInvoicNo.Text = string.Empty;
-            }
-            else
-            {
-                MessageBox.Show("Please select a valid type", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-        }
-
-        private string GenerateNONGSTInvoiceNo()
-        {
-            Rinn.Open();
-            string invoice = "INVO-0002";
-            string query = "SELECT ISNULL(MAX(CAST(SUBSTRING(InvoiceNumber,10,LEN(InvoiceNumber))AS INT)),0) +1 FROM TBLSALEINVOICE";
-            SqlCommand cmd = new SqlCommand(query, Rinn);
-            int nxtnumber = Convert.ToInt32(cmd.ExecuteScalar());
-            invoice = "INVO-" + nxtnumber.ToString("D4");
-            Rinn.Close();
-            return invoice;
-        }
-
-        private void GetInvoiceDEtails()
-        {
-            try
-            {
-                string GETinv = "select ROW_NUMBER() over(order by SIID) as [S.No],SIID,InvoiceType as [Invoice Type],Quantity,Units,SalePrices as [Unit Price],salediscount as [Disc(%)],GSTTAX as [TAX(%)],Totalamt as [Net Price],AMTbefTax AS[Amount Before Tax] from tblSaleInvoice Where status = 1";
-                SqlCommand rr = new SqlCommand(GETinv, Rinn);
-                SqlDataAdapter da = new SqlDataAdapter(rr);
-                DataTable dt = new DataTable();
-                da.Fill(dt);
-                Getinvoice.DataSource = dt;
-                lbltotal.Text = "Total Invoice(s) : " + dt.Rows.Count.ToString();
-                if (Getinvoice.Columns["Edit"] == null)
-                {
-                    DataGridViewButtonColumn btnEdit = new DataGridViewButtonColumn();
-                    btnEdit.HeaderText = "Edit";
-                    btnEdit.Name = "Edit";
-                    btnEdit.Text = "📝";
-                    btnEdit.UseColumnTextForButtonValue = true;
-                    Getinvoice.Columns.Add(btnEdit);
-                }
-
-                if (Getinvoice.Columns["Delete"] == null)
-                {
-                    DataGridViewButtonColumn btnDelete = new DataGridViewButtonColumn();
-                    btnDelete.HeaderText = "Delete";
-                    btnDelete.Name = "Delete";
-                    btnDelete.Text = "🗑️";
-                    btnDelete.UseColumnTextForButtonValue = true;
-                    Getinvoice.Columns.Add(btnDelete);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        private void Getinvoice_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex >= 0)
-            {
-                int brandid = Convert.ToInt32(Getinvoice.Rows[e.RowIndex].Cells["BrandId"].Value);
-
-                if (Getinvoice.Columns[e.ColumnIndex].Name == "Edit")
-                {
-                  //  LoadINVOICEDetails(Invoiceid);
-                }
-                else if (Getinvoice.Columns[e.ColumnIndex].Name == "Delete")
-                {
-                    try
-                    {
-                        
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
-                    finally
-                    {
-                        if (Rinn.State == ConnectionState.Open)
-                            Rinn.Close();
-                    }
-                }
-            }
-        }
-
-        private void LoadINVOICEDetails(int Invoiceid)
-        {
-           
         }
     }
 }

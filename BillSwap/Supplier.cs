@@ -16,27 +16,34 @@ namespace BillSwap
 {
     public partial class Supplier: Form
     {
+        private int userId;
+        private string userName;
+        private int comId;
         SqlConnection Rinn = new SqlConnection(ConfigurationManager.ConnectionStrings["MyConStr"].ConnectionString);
         public Supplier()
         {
             InitializeComponent();
-            GetStatesDDL();
+            userId = SessionData.UserId;
+            userName = SessionData.UserName;
+            comId = SessionData.comId;
+            GetDDLState();
             GetBankDDL();
             ddlbank.SelectedIndex = -1;
             ddlbank.Text = "Select Bank";
-            ddlstate.SelectedIndex = -1;
-            ddlstate.Text = "Select State";
-            txtCOM.Focus();
-           
+            txtCOM.Focus();   
             SetPlaceholder(txtsearch, "Search Keyword....");
-           
+            GetSuppliersData();
+            dataGridSupp.CellFormatting += dataGridView1_CellFormatting;
+            dataGridSupp.Columns["SupID"].Visible = false;
+            dataGridSupp.Columns["iState"].Visible = false;
+            dataGridSupp.Columns["iCity"].Visible = false;
         }
 
         private void GetSuppliersData()
         {
             try
             {
-                string ddr = "Select  ROW_NUMBER() over (order by SupID) as [S.No],SupID,CompName,ContactNum,Address,City,State,CAST(sts as int) as Status from TblSuppliers";
+                string ddr = "Select  ROW_NUMBER() over (order by SupID) as [S.No],SupID,CompName As [Name],ContactNum as [Contact],Address,iState,ss.StateName,iCity,d.DistrictName,CASE WHEN s.Status = 1 THEN 'Active' ELSE 'Inactive' END AS [Status] from TblSuppliers as s left join tblStates as ss on ss.StateId=s.iState left join tblDistricts as d on d.DistrictId=iCity Where s.CompId='" + comId + "'";
                 SqlCommand cmd = new SqlCommand(ddr, Rinn);
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
                 DataTable dt = new DataTable();
@@ -71,14 +78,12 @@ namespace BillSwap
         {
             if (dataGridSupp.Columns[e.ColumnIndex].Name == "Status" && e.Value != null)
             {
-                if (e.Value.ToString() == "1")
+                if (e.Value.ToString() == "Active")
                 {
-                    e.Value = "Active";
                     e.CellStyle.ForeColor = Color.Green;
                 }
-                else
+                else if (e.Value.ToString() == "Inactive")
                 {
-                    e.Value = "Inactive";
                     e.CellStyle.ForeColor = Color.Red;
                 }
             }
@@ -96,24 +101,54 @@ namespace BillSwap
             ddlbank.ValueMember = "BankId";
         }
 
-        private void GetStatesDDL()
+        private void GetDDLState()
         {
-           
-            string qrry = "Select * from tblStates";
-            SqlCommand ff = new SqlCommand(qrry, Rinn);
-            SqlDataAdapter da = new SqlDataAdapter(ff);
+            ddlstate.SelectedIndexChanged -= ddlstate_SelectedIndexChanged;
+            string query = "SELECT StateId, StateName FROM tblStates ORDER BY StateName";
+            SqlDataAdapter da = new SqlDataAdapter(query, Rinn);
             DataTable dt = new DataTable();
             da.Fill(dt);
+            DataRow dr = dt.NewRow();
+            dr["StateId"] = 0;
+            dr["StateName"] = "Select State";
+            dt.Rows.InsertAt(dr, 0);
             ddlstate.DataSource = dt;
             ddlstate.DisplayMember = "StateName";
             ddlstate.ValueMember = "StateId";
+            ddlstate.SelectedIndex = 0;
+            ddlstate.SelectedIndexChanged += ddlstate_SelectedIndexChanged;
+        }
+
+        private void ddlstate_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddlstate.Text != "Select State" && ddlstate.SelectedValue != null)
+            {
+                int stateId;
+                if (ddlstate.SelectedValue is int)
+                {
+                    stateId = (int)ddlstate.SelectedValue;
+                }
+                else
+                {
+                    stateId = Convert.ToInt32(ddlstate.SelectedValue.ToString());
+                }
+                string query = "SELECT DistrictId, DistrictName FROM tblDistricts WHERE StateId='" + stateId + "' ORDER BY DistrictName";
+                SqlCommand cmd = new SqlCommand(query, Rinn);
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                ddlcity.DataSource = dt;
+                ddlcity.DisplayMember = "DistrictName";
+                ddlcity.ValueMember = "DistrictId";
+                ddlcity.Text = "Select City";
+            }
         }
 
         private void Clearner()
         {
             txtCOM.Text = string.Empty;
             txtaddress.Text = string.Empty;
-            txtcity.Text = string.Empty;
+            ddlcity.Text = "Select City";
             ddlstate.Text = "Select State";
             txtpincode.Text = string.Empty;
             txtemail.Text = string.Empty;
@@ -142,10 +177,16 @@ namespace BillSwap
                         txtCOM.Focus();
                         return;
                     }
-                    if (txtcity.Text == string.Empty)
+                    if (ddlstate.Text == "Select State")
+                    {
+                        MessageBox.Show("Please Select Your State Here", "Using Alert", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        ddlstate.Focus();
+                        return;
+                    }
+                    if (ddlcity.Text == "Select City")
                     {
                         MessageBox.Show("Please Enter Your City Here", "Using Alert", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        txtcity.Focus();
+                        ddlcity.Focus();
                         return;
                     }
                     if (txtphone.Text == string.Empty)
@@ -175,7 +216,7 @@ namespace BillSwap
                         else
                         {
                             Rinn.Open();
-                            string Insert = "Insert Into tblSuppliers (CompName,Address,City,State,Pincode,Email,PhoneNo,BankName,AccNo,IFSC,PANo,GSTIN,State2,ContactPrsn,ContactNum,Remarks,CreateDate,CreatedBy,sts) Values ('" + txtCOM.Text.Trim() + "','" + txtaddress.Text.Trim() + "','" + txtcity.Text.Trim() + "','" + ddlstate.Text.Trim() + "','" + txtpincode.Text.Trim() + "','" + txtemail.Text.Trim() + "','" + txtphone.Text.Trim() + "','" + ddlbank.Text.Trim() + "','" + txtaccno.Text.Trim() + "','" + txtifsc.Text.Trim() + "','" + txtpan.Text.Trim() + "','" + txtgstin.Text.Trim() + "','" + txtstate2.Text.Trim() + "','" + txtconperson.Text.Trim() + "','" + txtconno.Text.Trim() + "','" + txtremark.Text.Trim() + "',GETDATE(),'Owner','1')";
+                            string Insert = "Insert Into tblSuppliers (CompName,Address,iState,iCity,Pincode,Email,PhoneNo,BankName,AccNo,IFSC,PANo,GSTIN,State2,ContactPrsn,ContactNum,Remarks,CompId,CreateDate,CreatedBy) Values ('" + txtCOM.Text.Trim() + "','" + txtaddress.Text.Trim() + "','" + ddlstate.SelectedValue + "','" + ddlcity.SelectedValue + "','" + txtpincode.Text.Trim() + "','" + txtemail.Text.Trim() + "','" + txtphone.Text.Trim() + "','" + ddlbank.SelectedValue + "','" + txtaccno.Text.Trim() + "','" + txtifsc.Text.Trim() + "','" + txtpan.Text.Trim() + "','" + txtgstin.Text.Trim() + "','" + txtstate2.Text.Trim() + "','" + txtconperson.Text.Trim() + "','" + txtconno.Text.Trim() + "','" + txtremark.Text.Trim() + "','"+comId+"',GETDATE(),'Owner')";
                             SqlCommand cmd = new SqlCommand(Insert, Rinn);
                             int i = cmd.ExecuteNonQuery();
                             if (i > 0)
@@ -197,7 +238,7 @@ namespace BillSwap
                     try
                     {
                         Rinn.Open();
-                        string updt = "Update TblSuppliers Set CompName='" + txtCOM.Text.Trim() + "',	Address='" + txtaddress.Text.Trim() + "',	City='" + txtcity.Text.Trim() + "',	State='" + ddlstate.Text.Trim() + "',	Pincode	='" + txtpincode.Text.Trim() + "',Email='" + txtemail.Text.Trim() + "',	PhoneNo	='" + txtphone.Text.Trim() + "',BankName='" + ddlbank.Text.Trim() + "',	AccNo	='" + txtaccno.Text.Trim() + "',IFSC	='" + txtifsc.Text.Trim() + "',PANo='" + txtpan.Text.Trim() + "',	GSTIN	='" + txtgstin.Text.Trim() + "',State2	='" + txtstate2.Text.Trim() + "',ContactPrsn='" + txtconperson.Text.Trim() + "',	ContactNum	='" + txtconno.Text.Trim() + "',Remarks='" + txtremark.Text.Trim() + "', ModifierName='Owner',ModifierDate=GetDate() Where SupID = '" + SuppIDlbl.Text + "'";
+                        string updt = "Update TblSuppliers Set CompName='" + txtCOM.Text.Trim() + "',	Address='" + txtaddress.Text.Trim() + "',iState='" + ddlstate.SelectedValue + "',	iCity='" + ddlcity.SelectedValue + "',	Pincode	='" + txtpincode.Text.Trim() + "',Email='" + txtemail.Text.Trim() + "',	PhoneNo	='" + txtphone.Text.Trim() + "',BankName='" + ddlbank.SelectedValue + "',	AccNo	='" + txtaccno.Text.Trim() + "',IFSC	='" + txtifsc.Text.Trim() + "',PANo='" + txtpan.Text.Trim() + "',	GSTIN	='" + txtgstin.Text.Trim() + "',State2	='" + txtstate2.Text.Trim() + "',ContactPrsn='" + txtconperson.Text.Trim() + "',	ContactNum	='" + txtconno.Text.Trim() + "',Remarks='" + txtremark.Text.Trim() + "', ModifierName='" + userName + "',ModifierDate=GetDate() Where SupID = '" + SuppIDlbl.Text + "'";
                         SqlCommand mm = new SqlCommand(updt, Rinn);
                         DialogResult result = MessageBox.Show("Are you sure you want to update this product?", "Confirm Update", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                         if (result == DialogResult.Yes)
@@ -225,6 +266,11 @@ namespace BillSwap
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (Rinn.State == ConnectionState.Open)
+                    Rinn.Close();
             }
         }
 
@@ -262,7 +308,7 @@ namespace BillSwap
 
         private void ddlstate_SelectedIndexChanged_1(object sender, EventArgs e)
         {
-            txtstate2.Text = ddlstate.Text;
+            txtstate2.Text = ddlcity.Text;
         }
 
         private void txtphone_KeyPress_1(object sender, KeyPressEventArgs e)
@@ -291,9 +337,7 @@ namespace BillSwap
 
         private void Supplier_Load(object sender, EventArgs e)
         {
-            GetSuppliersData();
-            dataGridSupp.CellFormatting += dataGridView1_CellFormatting;
-            dataGridSupp.Columns["SupID"].Visible = false;
+            
         }
 
         private void dataGridSupp_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -314,7 +358,7 @@ namespace BillSwap
                     {
                         LoadSupplierDetails(SuppID);
                         Rinn.Open();
-                        string query = "Update TblSuppliers Set sts='0' Where SupID = @SuppID";
+                        string query = "Update TblSuppliers Set Status='0' Where SupID = @SuppID";
                         SqlCommand cmd = new SqlCommand(query, Rinn);
                         cmd.Parameters.AddWithValue("@SuppID", SuppID);
                         cmd.ExecuteNonQuery();
@@ -332,34 +376,46 @@ namespace BillSwap
 
         private void LoadSupplierDetails(int SuppID)
         {
-            Rinn.Open();
-            string quy = "Select SupID,CompName,Address,City,State,Pincode,Email,PhoneNo,BankName,AccNo,IFSC,PANo,GSTIN,State2,ContactPrsn,ContactNum,Remarks from TblSuppliers WHERE SupID = @SuppID";
-            SqlCommand cmd = new SqlCommand(quy, Rinn);
-            cmd.Parameters.AddWithValue("@SuppID", SuppID);
-            SqlDataReader drt = cmd.ExecuteReader();
-            if (drt.Read())
+            try
             {
-                SuppIDlbl.Text = drt["SupID"].ToString();
-                txtCOM.Text = drt["CompName"].ToString();
-                txtaddress.Text = drt["Address"].ToString();
-                txtcity.Text = drt["City"].ToString();
-                ddlstate.Text = drt["State"].ToString();
-                txtpincode.Text = drt["Pincode"].ToString();
-                txtemail.Text = drt["Email"].ToString();
-                txtphone.Text = drt["PhoneNo"].ToString();
-                ddlbank.Text = drt["BankName"].ToString();
-                txtaccno.Text = drt["AccNo"].ToString();
-                txtifsc.Text = drt["IFSC"].ToString();
-                txtpan.Text = drt["PANo"].ToString();
-                txtgstin.Text = drt["GSTIN"].ToString();
-                txtstate2.Text = drt["State2"].ToString();
-                txtconperson.Text = drt["ContactPrsn"].ToString();
-                txtconno.Text = drt["ContactNum"].ToString();
-                txtremark.Text = drt["Remarks"].ToString();
+                Rinn.Open();
+                string quy = "Select SupID,CompName,Address,iState,ss.StateName,iCity,d.DistrictName,Pincode,Email,PhoneNo,BankName,AccNo,IFSC,PANo,GSTIN,State2,ContactPrsn,ContactNum,Remarks from TblSuppliers as s left join tblStates as ss on ss.StateId=s.iState left join tblDistricts as d on d.DistrictId=iCity WHERE SupID = @SuppID And CompId='" + comId + "'";
+                SqlCommand cmd = new SqlCommand(quy, Rinn);
+                cmd.Parameters.AddWithValue("@SuppID", SuppID);
+                SqlDataReader drt = cmd.ExecuteReader();
+                if (drt.Read())
+                {
+                    SuppIDlbl.Text = drt["SupID"].ToString();
+                    txtCOM.Text = drt["CompName"].ToString();
+                    txtaddress.Text = drt["Address"].ToString();
+                    //ddlstate.SelectedValue = drt["iState"].ToString();
+                    //ddlcity.SelectedValue = drt["iCity"].ToString();
+                    txtpincode.Text = drt["Pincode"].ToString();
+                    txtemail.Text = drt["Email"].ToString();
+                    txtphone.Text = drt["PhoneNo"].ToString();
+                    ddlbank.SelectedValue = drt["BankName"].ToString();
+                    txtaccno.Text = drt["AccNo"].ToString();
+                    txtifsc.Text = drt["IFSC"].ToString();
+                    txtpan.Text = drt["PANo"].ToString();
+                    txtgstin.Text = drt["GSTIN"].ToString();
+                    txtstate2.Text = drt["State2"].ToString();
+                    txtconperson.Text = drt["ContactPrsn"].ToString();
+                    txtconno.Text = drt["ContactNum"].ToString();
+                    txtremark.Text = drt["Remarks"].ToString();
+                }
+                btnsave.Text = "Update";
+                drt.Close();
+                Rinn.Close();
             }
-            btnsave.Text = "Update";
-            drt.Close();
-            Rinn.Close();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (Rinn.State == ConnectionState.Open)
+                    Rinn.Close();
+            }
         }
     }
 }

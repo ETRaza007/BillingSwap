@@ -280,6 +280,7 @@
             this.txtcgst.TabIndex = 10;
             this.txtcgst.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txtcgst.TextChanged += new System.EventHandler(this.txtcgst_TextChanged);
+            this.txtcgst.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtcgst_KeyPress);
             // 
             // txtcode
             // 

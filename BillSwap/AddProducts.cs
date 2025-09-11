@@ -11,6 +11,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace BillSwap
 {
@@ -25,33 +26,29 @@ namespace BillSwap
             InitializeComponent();
             userId = SessionData.UserId;
             userName = SessionData.UserName;
-            comId = SessionData.comId;
-            GetGroupDDL();
+            comId = SessionData.comId;          
             GetBrandDDL();
-            GetUnitsDDL();
-            ddlGrop.SelectedIndex = -1;
-            ddlGrop.Text = "Select Groups";
-            ddlBrand.SelectedIndex = -1;
-            ddlBrand.Text = "Select Brand";
+            GetUnitsDDL();           
             ddlunits.SelectedIndex = -1;
             ddlunits.Text = "Select Unit";
-            SetPlaceholder(txtsearch, "Search Keyword....");
-            SetPlaceholder(txtpurchaseprice, "Excluding Tax");
-            SetPlaceholder(txtsaleprice, "Including Tax");
+            txtproductname.Text = string.Empty;
+            GetProductData();
+            dataGrid.CellFormatting += dataGridView1_CellFormatting;
+            dataGrid.Columns["ProID"].Visible = false;
+            dataGrid.Columns["BrandId"].Visible = false;
+            dataGrid.Columns["GrpId"].Visible = false;
         }
 
         private void GetProductData()
         {
             try
             {
-                Rinn.Open();
-                string pdata = "select  ROW_NUMBER() over (order by ProID) as [S.No],ProID,GroupNme as [Group],GroupCde as Brand,ProductNme as [Product Name],PrintNme as [Print Name],Units,PurchasePrice as [Puchase Price],SalePrice as [Sale Price],MinSalePrice as [Min. Sale Price],MRP,HANCODE as HSN,CGST,SGST,IGST,Salediscount as [Sale Discount %], CAST(Status as int) as Status from tblproduct";
+                string pdata = "select ROW_NUMBER() over (order by ProID) as [S.No],ProID,p.BrandId,b.brandName As [Product],p.GrpId,g.GrpName as [Group],Units,PurchasePrice as [Puchase Price],SalePrice as [Sale Price],MinSalePrice as [Min.S Price],MRP,HANCODE as HSN,p.IGST as [Tax (%)],Salediscount as [Sale Disc %],CASE WHEN g.Status = 1 THEN 'Active' ELSE 'Inactive' END AS [Status] from tblproduct as p left join tblBrands as b on b.brandId=p.BrandId left join tblGroup as g on g.GrpId=p.GrpId Where p.CompId ='" + comId + "'";
                 SqlCommand df = new SqlCommand(pdata, Rinn);
                 SqlDataAdapter da = new SqlDataAdapter(df);
                 DataTable dt = new DataTable();
                 da.Fill(dt);
                 dataGrid.DataSource = dt;
-
                 lbltotal.Text = "Total Item(s) : " + dt.Rows.Count.ToString();
                 if (dataGrid.Columns["Edit"] == null)
                 {
@@ -71,8 +68,7 @@ namespace BillSwap
                     btnDelete.Text = "🗑️";
                     btnDelete.UseColumnTextForButtonValue = true;
                     dataGrid.Columns.Add(btnDelete);
-                }
-                Rinn.Close();
+                }             
             }
             catch(Exception ex)
             {
@@ -84,14 +80,12 @@ namespace BillSwap
         {
             if (dataGrid.Columns[e.ColumnIndex].Name == "Status" && e.Value != null)
             {
-                if (e.Value.ToString() == "1")
+                if (e.Value.ToString() == "Active")
                 {
-                    e.Value = "Active";
                     e.CellStyle.ForeColor = Color.Green;
                 }
-                else
+                else if (e.Value.ToString() == "Inactive")
                 {
-                    e.Value = "Inactive";
                     e.CellStyle.ForeColor = Color.Red;
                 }
             }
@@ -100,17 +94,15 @@ namespace BillSwap
         private void GetUnitsDDL()
         {
             try
-            {
-                
-                string qwe = "select UnitId,UnitName from tblUnit where sts=1";
+            {               
+                string qwe = "select UnitId,UnitName from tblUnits where status=1";
                 SqlCommand cmd = new SqlCommand(qwe, Rinn);
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
                 DataTable dt = new DataTable();
                 da.Fill(dt);
                 ddlunits.DataSource = dt;
                 ddlunits.DisplayMember = "UnitName";
-                ddlunits.ValueMember = "UnitId";
-                
+                ddlunits.ValueMember = "UnitId";               
             }
             catch (Exception ex)
             {
@@ -122,7 +114,8 @@ namespace BillSwap
         {
             try
             {
-                string query = "SELECT brandId, brandName FROM tblBrands Where Status=1 ORDER BY brandName";
+                ddlBrand.SelectedIndexChanged -= ddlBrand_SelectedIndexChanged;
+                string query = "SELECT brandId, brandName FROM tblBrands Where Status=1 And CompId='" + comId + "' ORDER BY brandName";
                 SqlDataAdapter da = new SqlDataAdapter(query, Rinn);
                 DataTable dt = new DataTable();
                 da.Fill(dt);
@@ -134,6 +127,7 @@ namespace BillSwap
                 ddlBrand.DisplayMember = "brandName";
                 ddlBrand.ValueMember = "brandId";
                 ddlBrand.SelectedIndex = 0;
+                ddlBrand.SelectedIndexChanged += ddlBrand_SelectedIndexChanged;                
             }
             catch (Exception Ex)
             {
@@ -141,27 +135,31 @@ namespace BillSwap
             }
         }
 
-        private void GetGroupDDL()
+        private void ddlBrand_SelectedIndexChanged(object sender, EventArgs e)
         {
-            try
+            if (ddlBrand.Text != "Select Group" && ddlBrand.SelectedValue != null)
             {
-                
-                string qwe = "SELECT GroupId, GroupName FROM tblGroup WHERE sts = 1";
-                SqlCommand cmd = new SqlCommand(qwe, Rinn);
+                int brandId;
+                if (ddlBrand.SelectedValue is int)
+                {
+                    brandId = (int)ddlBrand.SelectedValue;
+                }
+                else
+                {
+                    brandId = Convert.ToInt32(ddlBrand.SelectedValue.ToString());
+                }
+                string query = "Select GrpId,GrpName from tblgroup where brandId ='" + brandId + "' And CompId='" + comId + "' And Status=1 ORDER BY GrpName";
+                SqlCommand cmd = new SqlCommand(query, Rinn);
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
                 DataTable dt = new DataTable();
                 da.Fill(dt);
                 ddlGrop.DataSource = dt;
-                ddlGrop.DisplayMember = "GroupName";
-                ddlGrop.ValueMember = "GroupId";
-                
+                ddlGrop.DisplayMember = "GrpName";
+                ddlGrop.ValueMember = "GrpId";
+                ddlGrop.Text = "Select Group";
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error: " + ex.Message);
-            }
-
         }
+
 
         private void ClearUP()
         {
@@ -187,44 +185,8 @@ namespace BillSwap
             txtserial.Text = string.Empty;
             txtdescptn.Text = string.Empty;
             button1.Text = "Save";
-            SetPlaceholder(txtpurchaseprice, "Excluding Tax");
-            SetPlaceholder(txtsaleprice, "Including Tax");
-        }
-
-        private void AddProducts_Load(object sender, EventArgs e)
-        {
-            //dataGridView1.Columns("ProdID").Visible = false;
-            GetProductData();
-            dataGrid.CellFormatting += dataGridView1_CellFormatting;
-            dataGrid.Columns["ProID"].Visible = false;
-
-        }
-
-        private void SetPlaceholder(TextBox txt, string placeholder)
-        {
-            if (string.IsNullOrWhiteSpace(txt.Text))
-            {
-                txt.Text = placeholder;
-                txt.ForeColor = Color.Gray;
-            }
-
-            txt.GotFocus += (s, e) =>
-            {
-                if (txt.Text == placeholder)
-                {
-                    txt.Text = "";
-                    txt.ForeColor = Color.Black;
-                }
-            };
-
-            txt.LostFocus += (s, e) =>
-            {
-                if (string.IsNullOrWhiteSpace(txt.Text))
-                {
-                    txt.Text = placeholder;
-                    txt.ForeColor = Color.Gray;
-                }
-            };
+            //SetPlaceholder(txtpurchaseprice, "Excluding Tax");
+            //SetPlaceholder(txtsaleprice, "Including Tax");
         }
 
         private void CalculateOpeningStockValue()
@@ -246,16 +208,16 @@ namespace BillSwap
             {
                 if (button1.Text == "Save")
                 {
-                    if (ddlGrop.Text == "Select Groups")
-                    {
-                        MessageBox.Show("Please Select Group Field", "Using Alert", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        ddlGrop.Focus();
-                        return;
-                    }
                     if (ddlBrand.Text == "Select Brand")
                     {
                         MessageBox.Show("Please Select Brand Field", "Using Alert", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         ddlBrand.Focus();
+                        return;
+                    }
+                    if (ddlGrop.Text == "Select Group")
+                    {
+                        MessageBox.Show("Please Select Group Field", "Using Alert", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        ddlGrop.Focus();
                         return;
                     }
                     if (txtproductname.Text == string.Empty)
@@ -304,21 +266,20 @@ namespace BillSwap
                         else
                         {
                             Rinn.Open();
-                            string insert = "Insert into tblProduct (GroupNme,GroupCde,ItemCde,ProductNme,PrintNme,PurchasePrice,SalePrice,MinSalePrice,MRP,Units,OpeningStock,OpeningStockValue,HANCODE,CGST,SGST,CESS,IGST,Salediscount,LowLimit,SerialNumber,ProductDesc,CreateDate,CreatedBy,Status) Values('" + ddlGrop.Text.Trim() + "','" + ddlBrand.Text.Trim() + "','" + txtitemcode.Text.Trim() + "','" + txtproductname.Text.Trim() + "','" + txtprintname.Text.Trim() + "','" + txtpurchaseprice.Text.Trim() + "','" + txtsaleprice.Text.Trim() + "','" + txtminsaleprice.Text.Trim() + "','" + txtmrp.Text.Trim() + "','" + ddlunits.Text.Trim() + "','" + txtopengstock.Text.Trim() + "','" + txtopenstockValue.Text.Trim() + "','" + txtcode.Text.Trim() + "','" + txtcgst.Text.Trim() + "','" + txtsgst.Text.Trim() + "','" + txtcess.Text.Trim() + "','" + txtigst.Text.Trim() + "','" + txtsalediscount.Text.Trim() + "','" + txtlowLimit.Text.Trim() + "','" + txtserial.Text.Trim() + "','" + txtdescptn.Text.Trim() + "',GETDATE(),'OWNER','1')";
+                            string insert = "Insert into tblProduct (BrandId,GrpId,ItemCde,ProductNme,PrintNme,PurchasePrice,SalePrice,MinSalePrice,MRP,Units,OpeningStock,OpeningStockValue,HANCODE,CGST,SGST,CESS,IGST,Salediscount,LowLimit,SerialNumber,ProductDesc,CompId,CreateDate,CreatedBy) Values('" + ddlBrand.SelectedValue + "','" + ddlGrop.SelectedValue + "','" + txtitemcode.Text.Trim() + "','" + txtproductname.Text.Trim() + "','" + txtprintname.Text.Trim() + "','" + txtpurchaseprice.Text.Trim() + "','" + txtsaleprice.Text.Trim() + "','" + txtminsaleprice.Text.Trim() + "','" + txtmrp.Text.Trim() + "','" + ddlunits.Text.Trim() + "','" + txtopengstock.Text.Trim() + "','" + txtopenstockValue.Text.Trim() + "','" + txtcode.Text.Trim() + "','" + txtcgst.Text.Trim() + "','" + txtsgst.Text.Trim() + "','" + txtcess.Text.Trim() + "','" + txtigst.Text.Trim() + "','" + txtsalediscount.Text.Trim() + "','" + txtlowLimit.Text.Trim() + "','" + txtserial.Text.Trim() + "','" + txtdescptn.Text.Trim() + "','"+ comId + "',GETDATE(),'"+userName+"')";
                             SqlCommand dmd = new SqlCommand(insert, Rinn);
                             int i = dmd.ExecuteNonQuery();
+                            Rinn.Close();
                             if (i > 0)
                             {
                                 MessageBox.Show("Product Saved Success", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                                
+                                GetProductData();
+                                ClearUP();
                             }
                             else
                             {
                                 MessageBox.Show("Product Not Saved", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                            }
-                            Rinn.Close();
-                            ClearUP();
-                           
+                            }                           
                         }
                     }
                 }
@@ -420,26 +381,38 @@ namespace BillSwap
 
         private void ddlGrop_SelectedIndexChanged_1(object sender, EventArgs e)
         {
-            if (ddlGrop.SelectedValue != null && ddlGrop.SelectedValue.ToString() != "System.Data.DataRowView")
+            try
             {
-                Rinn.Open();
-                int groupId = Convert.ToInt32(ddlGrop.SelectedValue);
-                string query = "SELECT GroupCode,CGST, SGST, CESS, IGST FROM tblGroup WHERE GroupId = @GroupId";
-                SqlCommand cmd = new SqlCommand(query, Rinn);
-                cmd.Parameters.AddWithValue("@GroupId", groupId);
-
-                SqlDataReader dr = cmd.ExecuteReader();
-                if (dr.Read())
+                if (ddlGrop.SelectedValue != null && ddlGrop.SelectedValue.ToString() != "System.Data.DataRowView")
                 {
-                    txtcode.Text = dr["GroupCode"].ToString();
-                    txtcgst.Text = dr["CGST"].ToString();
-                    txtsgst.Text = dr["SGST"].ToString();
-                    txtcess.Text = dr["CESS"].ToString();
-                    txtigst.Text = dr["IGST"].ToString();
+                    Rinn.Open();
+                    int groupId = Convert.ToInt32(ddlGrop.SelectedValue);
+                    string query = "SELECT HSNCode,CGST, SGST, CESS, IGST FROM tblGroup WHERE GrpId = @GroupId And CompId='" + comId + "'";
+                    SqlCommand cmd = new SqlCommand(query, Rinn);
+                    cmd.Parameters.AddWithValue("@GroupId", groupId);
+                    SqlDataReader dr = cmd.ExecuteReader();
+                    if (dr.Read())
+                    {
+                        txtcode.Text = dr["HSNCode"].ToString();
+                        txtcgst.Text = dr["CGST"].ToString();
+                        txtsgst.Text = dr["SGST"].ToString();
+                        txtcess.Text = dr["CESS"].ToString();
+                        txtigst.Text = dr["IGST"].ToString();
+                    }
+                    dr.Close();
+                    Rinn.Close();
                 }
-                dr.Close();
-                Rinn.Close();
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (Rinn.State == ConnectionState.Open)
+                    Rinn.Close();
+            }
+           
         }
 
         private void txtsalediscount_TextChanged_1(object sender, EventArgs e)
@@ -506,7 +479,7 @@ namespace BillSwap
             try
             {
                 Rinn.Open();
-                string query = "Select ProID,GroupNme,GroupCde,ItemCde,ProductNme,PrintNme,Units,PurchasePrice,SalePrice,MinSalePrice,MRP,HANCODE,CGST,SGST,IGST,OpeningStock,OpeningStockValue,Salediscount,LowLimit,SerialNumber,ProductDesc from tblProduct WHERE ProID = @ProductId";
+                string query = "Select ProID,p.BrandId,b.brandName,p.GrpId,g.GrpName,ItemCde,ProductNme,PrintNme,Units,PurchasePrice,SalePrice,MinSalePrice,MRP,HANCODE,p.CGST,p.SGST,p.IGST,OpeningStock,OpeningStockValue,Salediscount,LowLimit,SerialNumber,ProductDesc from tblProduct as p left join tblBrands as b on b.brandId=p.BrandId left join tblGroup as g on g.GrpId=p.GrpId WHERE ProID = @ProductId And p.CompId='" + comId + "'";
                 SqlCommand cmd = new SqlCommand(query, Rinn);
                 cmd.Parameters.AddWithValue("@ProductId", productId);
 
@@ -515,8 +488,8 @@ namespace BillSwap
                 if (drt.Read())
                 {
                     ProIDlbl.Text = drt["ProID"].ToString();
-                    ddlGrop.SelectedItem = drt["GroupNme"].ToString();
-                    ddlBrand.Text = drt["GroupCde"].ToString();
+                    //ddlBrand.SelectedValue = drt["BrandId"].ToString();
+                    ddlGrop.SelectedValue = drt["GrpId"].ToString();
                     txtitemcode.Text = drt["ItemCde"].ToString();
                     txtproductname.Text = drt["ProductNme"].ToString();
                     txtprintname.Text = drt["PrintNme"].ToString();
@@ -525,10 +498,10 @@ namespace BillSwap
                     txtsaleprice.Text = drt["SalePrice"].ToString();
                     txtminsaleprice.Text = drt["MinSalePrice"].ToString();
                     txtmrp.Text = drt["MRP"].ToString();
-                    //txtcode.Text = drt["HANCODE"].ToString();
-                    //txtcgst.Text = drt["CGST"].ToString();
-                    //txtsgst.Text = drt["SGST"].ToString();
-                    //txtigst.Text = drt["IGST"].ToString();
+                    txtcode.Text = drt["HANCODE"].ToString();
+                    txtcgst.Text = drt["CGST"].ToString();
+                    txtsgst.Text = drt["SGST"].ToString();
+                    txtigst.Text = drt["IGST"].ToString();
                     txtopengstock.Text = drt["OpeningStock"].ToString();
                     txtopenstockValue.Text = drt["OpeningStockValue"].ToString();
                     txtsalediscount.Text = drt["Salediscount"].ToString();
@@ -543,7 +516,17 @@ namespace BillSwap
             catch(Exception ex)
             {
                 MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }   
+            }
+            finally
+            {
+                if (Rinn.State == ConnectionState.Open)
+                    Rinn.Close();
+            }
+        }
+
+        private void ddlBrand_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+            txtproductname.Text = ddlBrand.Text;            
         }
     }
 

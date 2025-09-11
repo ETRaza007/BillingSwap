@@ -41,7 +41,7 @@ namespace BillSwap
         {
             try
             {               
-                string query = "SELECT brandId, brandName FROM tblBrands Where Status=1 ORDER BY brandName";
+                string query = "SELECT brandId, brandName FROM tblBrands Where Status=1 And CompId='" + comId + "' ORDER BY brandName ";
                 SqlDataAdapter da = new SqlDataAdapter(query, Rinn);
                 DataTable dt = new DataTable();
                 da.Fill(dt);
@@ -77,7 +77,7 @@ namespace BillSwap
             try
             {
                 Rinn.Open();
-                SqlCommand cmd = new SqlCommand("SELECT ROW_NUMBER() OVER (ORDER BY g.GrpId) AS [S.No],g.GrpId,g.brandId,b.BrandName as [Brand Name],g.GrpName AS [Group Name],g.HSNCode AS [Code],g.IGST AS [Tax (%)],CASE WHEN g.Status = 1 THEN 'Active' ELSE 'Inactive' END AS [Status] FROM tblGroup AS g LEFT JOIN tblBrands AS b ON b.BrandId = g.BrandId;", Rinn);
+                SqlCommand cmd = new SqlCommand("SELECT ROW_NUMBER() OVER (ORDER BY g.GrpId) AS [S.No],g.GrpId,g.brandId,b.BrandName as [Brand Name],g.GrpName AS [Group Name],g.HSNCode AS [Code],g.IGST AS [Tax (%)],CASE WHEN g.Status = 1 THEN 'Active' ELSE 'Inactive' END AS [Status] FROM tblGroup AS g LEFT JOIN tblBrands AS b ON b.BrandId = g.BrandId Where g.CompId='" + comId + "'", Rinn);
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
                 DataTable dt = new DataTable();
                 da.Fill(dt);
@@ -135,7 +135,7 @@ namespace BillSwap
                     int i = cmd.ExecuteNonQuery();
                     if (i > 0)
                     {
-                        MessageBox.Show("Category Deleted Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Group Deleted Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         Clearup();
                         BindCategory();
                     }
@@ -160,13 +160,13 @@ namespace BillSwap
                 {
                     if (txtgrp.Text == string.Empty)
                     {
-                        MessageBox.Show("Please Enter Category Name", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("Please Enter Group Name", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         txtgrp.Focus();
                         return;
                     }
                     else if (txtcode.Text == string.Empty)
                     {
-                        MessageBox.Show("Please Enter Category Description", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("Please Enter Group HSN Code", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         txtcode.Focus();
                         return;
                     }
@@ -184,7 +184,7 @@ namespace BillSwap
                         var result = cmd.ExecuteScalar();
                         if (result != null)
                         {
-                            MessageBox.Show("Category Already Existed", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            MessageBox.Show("Group Already Existed", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                             Clearup();
                         }
                         else
@@ -193,7 +193,7 @@ namespace BillSwap
                             int i = cmd.ExecuteNonQuery();
                             if (i > 0)
                             {
-                                MessageBox.Show("Category Inserted Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                MessageBox.Show("Group Inserted Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                                 Clearup();
                                 
                             }
@@ -257,9 +257,9 @@ namespace BillSwap
                 decimal cgst;
                 if (decimal.TryParse(txtcgst.Text, out cgst))
                 {
-                    txtsgst.Text = cgst.ToString(); // same as CGST
-                    txtcess.Text = "0";             // default 0
-                    txtigst.Text = (cgst + cgst).ToString(); // CGST + SGST
+                    txtsgst.Text = cgst.ToString(); 
+                    txtcess.Text = "0";             
+                    txtigst.Text = (cgst + cgst).ToString();
                 }
                 else
                 {
@@ -354,6 +354,19 @@ namespace BillSwap
             {
                 if (Rinn.State == ConnectionState.Open)
                      Rinn.Close();
+            }
+        }
+
+        private void txtcgst_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+            TextBox txt = sender as TextBox;
+            if (!char.IsControl(e.KeyChar) && txt.Text.Length >= 5)
+            {
+                e.Handled = true;
             }
         }
     }

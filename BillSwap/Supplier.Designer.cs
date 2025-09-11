@@ -59,12 +59,11 @@
             this.txtpan = new System.Windows.Forms.TextBox();
             this.label13 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.txtcity = new System.Windows.Forms.TextBox();
             this.txtaddress = new System.Windows.Forms.TextBox();
             this.label26 = new System.Windows.Forms.Label();
             this.txtCOM = new System.Windows.Forms.TextBox();
             this.label25 = new System.Windows.Forms.Label();
-            this.ddlstate = new System.Windows.Forms.ComboBox();
+            this.ddlcity = new System.Windows.Forms.ComboBox();
             this.txtphone = new System.Windows.Forms.TextBox();
             this.txtemail = new System.Windows.Forms.TextBox();
             this.txtpincode = new System.Windows.Forms.TextBox();
@@ -79,6 +78,7 @@
             this.txtsearch = new System.Windows.Forms.TextBox();
             this.groupBox6 = new System.Windows.Forms.GroupBox();
             this.dataGridSupp = new System.Windows.Forms.DataGridView();
+            this.ddlstate = new System.Windows.Forms.ComboBox();
             this.SuppControl.SuspendLayout();
             this.Sup1.SuspendLayout();
             this.groupBox4.SuspendLayout();
@@ -365,12 +365,12 @@
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.txtcity);
+            this.groupBox1.Controls.Add(this.ddlstate);
             this.groupBox1.Controls.Add(this.txtaddress);
             this.groupBox1.Controls.Add(this.label26);
             this.groupBox1.Controls.Add(this.txtCOM);
             this.groupBox1.Controls.Add(this.label25);
-            this.groupBox1.Controls.Add(this.ddlstate);
+            this.groupBox1.Controls.Add(this.ddlcity);
             this.groupBox1.Controls.Add(this.txtphone);
             this.groupBox1.Controls.Add(this.txtemail);
             this.groupBox1.Controls.Add(this.txtpincode);
@@ -387,14 +387,6 @@
             this.groupBox1.TabIndex = 43;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Supplier Detalis";
-            // 
-            // txtcity
-            // 
-            this.txtcity.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtcity.Location = new System.Drawing.Point(228, 200);
-            this.txtcity.Name = "txtcity";
-            this.txtcity.Size = new System.Drawing.Size(333, 30);
-            this.txtcity.TabIndex = 43;
             // 
             // txtaddress
             // 
@@ -431,19 +423,19 @@
             this.label25.ForeColor = System.Drawing.SystemColors.InfoText;
             this.label25.Location = new System.Drawing.Point(30, 202);
             this.label25.Name = "label25";
-            this.label25.Size = new System.Drawing.Size(39, 23);
+            this.label25.Size = new System.Drawing.Size(48, 23);
             this.label25.TabIndex = 21;
-            this.label25.Text = "City";
+            this.label25.Text = "State";
             // 
-            // ddlstate
+            // ddlcity
             // 
-            this.ddlstate.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ddlstate.FormattingEnabled = true;
-            this.ddlstate.Location = new System.Drawing.Point(228, 236);
-            this.ddlstate.Name = "ddlstate";
-            this.ddlstate.Size = new System.Drawing.Size(333, 31);
-            this.ddlstate.TabIndex = 11;
-            this.ddlstate.SelectedIndexChanged += new System.EventHandler(this.ddlstate_SelectedIndexChanged_1);
+            this.ddlcity.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ddlcity.FormattingEnabled = true;
+            this.ddlcity.Location = new System.Drawing.Point(228, 236);
+            this.ddlcity.Name = "ddlcity";
+            this.ddlcity.Size = new System.Drawing.Size(333, 31);
+            this.ddlcity.TabIndex = 11;
+            this.ddlcity.SelectedIndexChanged += new System.EventHandler(this.ddlstate_SelectedIndexChanged_1);
             // 
             // txtphone
             // 
@@ -506,9 +498,9 @@
             this.label2.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.Location = new System.Drawing.Point(29, 239);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(48, 23);
+            this.label2.Size = new System.Drawing.Size(39, 23);
             this.label2.TabIndex = 2;
-            this.label2.Text = "State";
+            this.label2.Text = "City";
             // 
             // label1
             // 
@@ -578,7 +570,7 @@
             // 
             this.dataGridSupp.AllowUserToAddRows = false;
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(239)))), ((int)(((byte)(249)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dataGridSupp.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dataGridSupp.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
@@ -586,9 +578,9 @@
             this.dataGridSupp.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dataGridSupp.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(243)))), ((int)(((byte)(244)))));
             this.dataGridSupp.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(25)))), ((int)(((byte)(70)))));
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle2.ForeColor = System.Drawing.Color.WhiteSmoke;
             dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
             dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
@@ -607,7 +599,7 @@
             this.dataGridSupp.Name = "dataGridSupp";
             dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
             dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
             dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
@@ -621,6 +613,15 @@
             this.dataGridSupp.Size = new System.Drawing.Size(1248, 551);
             this.dataGridSupp.TabIndex = 10;
             this.dataGridSupp.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridSupp_CellClick);
+            // 
+            // ddlstate
+            // 
+            this.ddlstate.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ddlstate.FormattingEnabled = true;
+            this.ddlstate.Location = new System.Drawing.Point(228, 199);
+            this.ddlstate.Name = "ddlstate";
+            this.ddlstate.Size = new System.Drawing.Size(333, 31);
+            this.ddlstate.TabIndex = 25;
             // 
             // Supplier
             // 
@@ -680,12 +681,11 @@
         private System.Windows.Forms.TextBox txtpan;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.TextBox txtcity;
         private System.Windows.Forms.TextBox txtaddress;
         private System.Windows.Forms.Label label26;
         private System.Windows.Forms.TextBox txtCOM;
         private System.Windows.Forms.Label label25;
-        private System.Windows.Forms.ComboBox ddlstate;
+        private System.Windows.Forms.ComboBox ddlcity;
         private System.Windows.Forms.TextBox txtphone;
         private System.Windows.Forms.TextBox txtemail;
         private System.Windows.Forms.TextBox txtpincode;
@@ -700,5 +700,6 @@
         private System.Windows.Forms.GroupBox groupBox6;
         private System.Windows.Forms.DataGridView dataGridSupp;
         private System.Windows.Forms.Label SuppIDlbl;
+        private System.Windows.Forms.ComboBox ddlstate;
     }
 }

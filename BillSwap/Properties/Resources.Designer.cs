@@ -63,6 +63,17 @@ namespace BillSwap.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap _3d_plus_icon_vector_add_icon_ui_ux_mobile_app_presentation_addition_sign_medical_plus_icon_659151_611_removebg_preview {
+            get {
+                object obj = ResourceManager.GetObject("3d-plus-icon-vector-add-icon-ui-ux-mobile-app-presentation-addition-sign-medical-" +
+                        "plus-icon_659151-611-removebg-preview", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap _3d_render_hand_holding_transaction_receipt_bill_removebg_preview {
             get {
                 object obj = ResourceManager.GetObject("3d-render-hand-holding-transaction-receipt-bill-removebg-preview", resourceCulture);

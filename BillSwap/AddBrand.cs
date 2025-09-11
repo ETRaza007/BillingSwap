@@ -43,7 +43,7 @@ namespace BillSwap
         {
             try
             {
-                string qiz = "SELECT ROW_NUMBER() OVER (ORDER BY brandId) AS [S.No],brandId, BrandName AS Name,CASE WHEN Status = 1 THEN 'Active' ELSE 'Inactive' END as Status FROM tblBrands;";
+                string qiz = "SELECT ROW_NUMBER() OVER (ORDER BY brandId) AS [S.No],brandId, BrandName AS Name,CASE WHEN Status = 1 THEN 'Active' ELSE 'Inactive' END as Status FROM tblBrands Where CompId='" + comId + "'";
                 SqlCommand dd = new SqlCommand(qiz, Rinn);
                 SqlDataAdapter da = new SqlDataAdapter(dd);
                 DataTable dt = new DataTable();
@@ -151,7 +151,7 @@ namespace BillSwap
                     string Query = "Update tblBrands set brandName='" + txtbrand.Text.Trim() + "' ,ModifierName='" + userName + "' ,ModifierDate=GETDATE() where brandId= '" + BrandIDlbl.Text + "'";
                     SqlCommand md = new SqlCommand(Query, Rinn);
                     int i = md.ExecuteNonQuery();
-
+                    Rinn.Close();
                     if (i > 0)
                     {
                         MessageBox.Show("Brand Updated Success", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -233,7 +233,7 @@ namespace BillSwap
                             string Query = "Update tblBrands set Status='0' where brandId= '" + BrandIDlbl.Text + "'";
                             SqlCommand md = new SqlCommand(Query, Rinn);
                             int i = md.ExecuteNonQuery();
-
+                            Rinn.Close();
                             if (i > 0)
                             {
                                 MessageBox.Show("Brand Deleted Success", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -268,7 +268,6 @@ namespace BillSwap
                 string query = "select BrandId,BrandName from tblBrands Where BrandID = @brandid";
                 SqlCommand cmd = new SqlCommand(query, Rinn);
                 cmd.Parameters.AddWithValue("@brandid", brandid);
-
                 SqlDataReader drt = cmd.ExecuteReader();
                 if (drt.Read())
                 {

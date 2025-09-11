@@ -358,5 +358,8 @@
   <ItemGroup>
     <None Include="Resources\icons8-close-24.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\3d-plus-icon-vector-add-icon-ui-ux-mobile-app-presentation-addition-sign-medical-plus-icon_659151-611-removebg-preview.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
