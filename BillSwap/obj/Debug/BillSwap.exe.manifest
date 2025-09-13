@@ -42,14 +42,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BillSwap.exe" size="4651960">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BillSwap.exe" size="4656568">
       <assemblyIdentity name="BillSwap" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>TRnbCII0FtijRtgwfOTBVUDCjfUrjrp7rqsqNcPLEPs=</dsig:DigestValue>
+        <dsig:DigestValue>/9oj4ycccxW1JVh2mHwJf74jX3gyed1AIui1vFePz3E=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

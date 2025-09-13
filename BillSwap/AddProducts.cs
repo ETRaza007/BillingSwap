@@ -288,7 +288,7 @@ namespace BillSwap
                     try
                     {
                         Rinn.Open();
-                        string updt = "Update tblProduct Set GroupCde='" + ddlBrand.Text.Trim() + "',ItemCde='" + txtitemcode.Text.Trim() + "',ProductNme='" + txtproductname.Text.Trim() + "',PrintNme='" + txtprintname.Text.Trim() + "',Units='" + ddlunits.Text.Trim() + "',PurchasePrice='" + txtpurchaseprice.Text.Trim() + "',SalePrice='" + txtsaleprice.Text.Trim() + "',MinSalePrice='" + txtminsaleprice.Text.Trim() + "',MRP='" + txtmrp.Text.Trim() + "',HANCODE='" + txtcode.Text.Trim() + "',CGST='" + txtcgst.Text.Trim() + "',SGST='" + txtsgst.Text.Trim() + "',IGST='" + txtigst.Text.Trim() + "',OpeningStock='" + txtopengstock.Text.Trim() + "',OpeningStockValue='" + txtopenstockValue.Text.Trim() + "',Salediscount='" + txtsalediscount.Text.Trim() + "',LowLimit='" + txtlowLimit.Text.Trim() + "',SerialNumber='" + txtserial.Text.Trim() + "',ProductDesc='" + txtdescptn.Text.Trim() + "',ModifierName='Owner',ModifierDate=GetDate() Where ProID = '" + ProIDlbl.Text + "'";
+                        string updt = "Update tblProduct Set BrandId='" + ddlBrand.SelectedValue + "',GrpId='" + ddlGrop.SelectedValue + "',ItemCde='" + txtitemcode.Text.Trim() + "',ProductNme='" + txtproductname.Text.Trim() + "',PrintNme='" + txtprintname.Text.Trim() + "',PurchasePrice='" + txtpurchaseprice.Text.Trim() + "',	SalePrice='" + txtsaleprice.Text.Trim() + "',	MinSalePrice='" + txtminsaleprice.Text.Trim() + "',	MRP='" + txtmrp.Text.Trim() + "',	Units='" + ddlunits.SelectedValue + "',	OpeningStock='" + txtopengstock.Text.Trim() + "',	OpeningStockValue='" + txtopenstockValue.Text.Trim() + "',	HANCODE='" + txtcode.Text.Trim() + "',	CGST='" + txtcgst.Text.Trim() + "',	SGST='" + txtsgst.Text.Trim() + "',	CESS='" + txtcess.Text.Trim() + "',	IGST='" + txtigst.Text.Trim() + "',	Salediscount='" + txtsalediscount.Text.Trim() + "',	LowLimit='" + txtlowLimit.Text.Trim() + "',	SerialNumber='" + txtserial.Text.Trim() + "',	ProductDesc='" + txtdescptn.Text.Trim() + "',	CompId='" + comId + "',ModifierName='" + userName + "',	ModifierDate=GETDATE() Where ProID = '" + ProIDlbl.Text + "'";
                         SqlCommand mm = new SqlCommand(updt, Rinn);
                         DialogResult result = MessageBox.Show("Are you sure you want to update this product?", "Confirm Update", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                         if (result == DialogResult.Yes)
@@ -302,8 +302,10 @@ namespace BillSwap
                             MessageBox.Show("OK No Problem..", "OK", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         }
                         ClearUP();
-                       
                         Rinn.Close();
+                        GetProductData();
+
+
                     }
                     catch (Exception ex)
                     {

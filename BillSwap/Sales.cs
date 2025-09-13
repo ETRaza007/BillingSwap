@@ -6,9 +6,11 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.Remoting.Metadata.W3cXsd2001;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace BillSwap
 {
@@ -28,23 +30,20 @@ namespace BillSwap
             txtsale.TextChanged += (s, e) => CalculateTotal();
             txtdiscount.TextChanged += (s, e) => CalculateTotal();
             txttax.TextChanged += (s, e) => CalculateTotal();
-        }
-
-
-        private void Sales_Load(object sender, EventArgs e)
-        {
+            GetInvoiceDEtails();        
+            Getinvoice.Columns["SIID"].Visible = false;
+            Getinvoice.Columns["Units"].Visible = false;
+            Getinvoice.Columns["ItemName"].Visible = false;
+            GetItemDDL();
             GetStatesDDL();
             GetUnitsDDL();
             ddltype.SelectedIndex = 0;
             ddlstate.SelectedIndex = -1;
             ddlstate.Text = "Select States";
             GetSupplierDDL();
-            GetItemDDL();
             ddlCustmer.Visible = true;
             txtCustomer.Visible = false;
-            //GetInvoiceDEtails();
             Getinvoice.CellFormatting += Getinvoice_CellFormatting;
-            //Getinvoice.Columns["SIID"].Visible = false;
         }
 
         private void Getinvoice_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -66,16 +65,16 @@ namespace BillSwap
 
         private void Empty()
         {
-            ddltype.SelectedIndex = 0;
-            txtInvoicNo.Text = string.Empty;
-            ddlstate.Text = "Select States";
-            cbCash.Checked = true;
-            cbClient.Checked = false;
-            txtCustomer.Text = string.Empty;
-            ddlCustmer.Visible = false;
-            txtContact.Text = string.Empty;
-            txtaddress.Text = string.Empty;
-            txtcustGSTIN.Text = string.Empty;
+            //ddltype.SelectedIndex = 0;
+            //txtInvoicNo.Text = string.Empty;
+            //ddlstate.Text = "Select States";
+            //cbCash.Checked = true;
+            //cbClient.Checked = false;
+            //txtCustomer.Text = string.Empty;
+            //ddlCustmer.Visible = false;
+            //txtContact.Text = string.Empty;
+            //txtaddress.Text = string.Empty;
+            //txtcustGSTIN.Text = string.Empty;
             ddlitem.SelectedIndex = 0;
             ddlunit.SelectedIndex = 0;
             txtquantity.Text = string.Empty;
@@ -116,14 +115,14 @@ namespace BillSwap
 
         private string GenerateGSTInvoiceNo()
         {
-            string invoiceNo = "GSTINV-0001";
+            string invoiceNo = "GSTINV00001";
             try
             {
                 Rinn.Open();
                 string query = "SELECT ISNULL(MAX(CAST(SUBSTRING(InvoiceNumber,10,LEN(InvoiceNumber)) AS INT)),0) + 1 FROM TBLSALEINVOICE";
                 SqlCommand cmd = new SqlCommand(query, Rinn);
                 int nextNumber = Convert.ToInt32(cmd.ExecuteScalar());
-                invoiceNo = "GSTINV-" + nextNumber.ToString("D4");
+                invoiceNo = "GSTINV0" + nextNumber.ToString("D5");
             }
             catch (Exception ex)
             {
@@ -149,6 +148,7 @@ namespace BillSwap
                 txtContact.Text = string.Empty;
                 txtaddress.Text = string.Empty;
                 txtcustGSTIN.Text = string.Empty;
+                btmmode.Text = "Cash";
             }
         }
 
@@ -164,6 +164,7 @@ namespace BillSwap
                 txtContact.Text = string.Empty;
                 txtaddress.Text = string.Empty;
                 txtcustGSTIN.Text = string.Empty;
+                btmmode.Text = "Credit";
             }
         }
 
@@ -205,9 +206,14 @@ namespace BillSwap
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
                 DataTable dt = new DataTable();
                 da.Fill(dt);
+                DataRow newRow = dt.NewRow();
+                newRow["UnitId"] = 0;
+                newRow["UnitName"] = "S. Units";
+                dt.Rows.InsertAt(newRow, 0);
                 ddlunit.DataSource = dt;
                 ddlunit.DisplayMember = "UnitName";
                 ddlunit.ValueMember = "UnitId";
+                ddlunit.SelectedIndex = 0;
             }
             catch (Exception ex)
             {
@@ -258,35 +264,75 @@ namespace BillSwap
             {
                 MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+            finally
+            {
+                if (Rinn.State == ConnectionState.Open)
+                    Rinn.Close();
+            }
         }
 
-        private void GetItemDDL()
+        private void ShowInvoiceSummary()
         {
             try
             {
-                string item = "select ProID,p.brandId,b.brandName,p.GrpId,g.GrpName from tblproduct as p left join tblBrands as b on b.brandId=p.BrandId left join tblGroup as g on g.GrpId=p.GrpId where p.CompId='"+comId+"' And p.Status=1";
-                SqlCommand mm = new SqlCommand(item, Rinn);
-                SqlDataAdapter da = new SqlDataAdapter(mm);
-                DataTable dt = new DataTable();
-                da.Fill(dt);
-                DataRow newRow = dt.NewRow();
-                newRow["ProID"] = 0;
-                newRow["GrpName"] = "Select Items";
-                dt.Rows.InsertAt(newRow, 0);
-                ddlitem.DataSource = dt;
-                ddlitem.DisplayMember = "GrpName";
-                ddlitem.ValueMember = "ProID";
-                ddlitem.SelectedIndex = 0;
+                Rinn.Open();
+                string query = @"SELECT 
+                         SUM(CAST(AMTbefTax AS DECIMAL(18,2))) AS [Sub Total],
+                         SUM(CAST(SalePrices AS DECIMAL(18,2))) * 0.18 / 2 AS [CGST],
+                         SUM(CAST(SalePrices AS DECIMAL(18,2))) * 0.18 / 2 AS [SGST],
+                         SUM(CAST(TotalAmt AS DECIMAL(18,2))) AS [Total Amount]
+                         FROM tblSaleInvoice Where Status=1";
+                SqlCommand cmd = new SqlCommand(query, Rinn);
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                if (dr.Read())
+                {
+                    decimal subtotal = dr.IsDBNull(0) ? 0 : dr.GetDecimal(0);
+                    decimal cgst = dr.IsDBNull(1) ? 0 : dr.GetDecimal(1); 
+                    decimal sgst = dr.IsDBNull(2) ? 0 : dr.GetDecimal(2); 
+                    decimal totalAmount = dr.IsDBNull(3) ? 0 : dr.GetDecimal(3); 
+                    lblsub.Text =  subtotal.ToString("N2");
+                    lblcgst.Text = cgst.ToString("N2");
+                    lblsgst.Text = sgst.ToString("N2");
+                    lbltotot.Text = totalAmount.ToString("N2");
+                }
+                dr.Close();
+                Rinn.Close();
+                btmAmot.Text = lbltotot.Text;
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(ex.Message);
             }
             finally
             {
                 if (Rinn.State == ConnectionState.Open)
                     Rinn.Close();
             }
+        }
+
+        private void GetItemDDL()
+        {
+            try
+            {
+                string item = "select p.GrpId,g.GrpName from tblproduct as p left join tblBrands as b on b.brandId=p.BrandId left join tblGroup as g on g.GrpId=p.GrpId where p.CompId='" + comId + "' And p.Status=1";
+                SqlCommand mm = new SqlCommand(item, Rinn);
+                SqlDataAdapter da = new SqlDataAdapter(mm);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                DataRow newRow = dt.NewRow();
+                newRow["GrpId"] = 0;
+                newRow["GrpName"] = "Select Items";
+                dt.Rows.InsertAt(newRow, 0);
+                ddlitem.DataSource = dt;
+                ddlitem.DisplayMember = "GrpName";
+                ddlitem.ValueMember = "GrpId";
+                ddlitem.SelectedIndex = 0;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }          
         }
 
         private void ddlitem_SelectedIndexChanged(object sender, EventArgs e)
@@ -311,16 +357,17 @@ namespace BillSwap
             try
             {
                 Rinn.Open();
-                string query = "select ProID,ProductNme,Units,SalePrice,Salediscount,p.IGST,p.CESS from tblproduct as p left join tblBrands as b on b.brandId=p.BrandId left join tblGroup as g on g.GrpId=p.GrpId where p.CompId='" + comId + "' And p.Status=1 And ProID='" + itemz + "'";
+                string query = " Select ProID,GrpId,u.UnitName,Units,SalePrice,Salediscount,IGST from tblProduct as p left join tblunits as u on u.UnitId=p.Units where GrpId='" + itemz + "' and p.CompId='" + comId + "' and p.Status=1";
                 SqlCommand cmd = new SqlCommand(query, Rinn);
                 SqlDataReader drt = cmd.ExecuteReader();
                 if (drt.Read())
                 {
-                    ddlunit.Text = drt["Units"].ToString();
-                    txtsale.Text = drt["SalePrice"].ToString();
+                    //ddltype.Text = drt["InvoiceType"].ToString();
+                    //txtquantity.Text = drt["Quantity"].ToString();
+                    ddlunit.SelectedValue = drt["Units"].ToString();
                     txtdiscount.Text = drt["Salediscount"].ToString();
                     txttax.Text = drt["IGST"].ToString();
-                    txtCess.Text = drt["CESS"].ToString();
+                    txtsale.Text = drt["SalePrice"].ToString();                 
                 }
                 drt.Close();
                 Rinn.Close();
@@ -329,11 +376,11 @@ namespace BillSwap
             {
                 MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-
-        private void btnsave_Click(object sender, EventArgs e)
-        {
-            
+            finally
+            {
+                if (Rinn.State == ConnectionState.Open)
+                    Rinn.Close();
+            }
         }
 
         private void CalculateTotal()
@@ -369,7 +416,7 @@ namespace BillSwap
                 string invoice = GenerateNONGSTInvoiceNo();
                 txtInvoicNo.Text = invoice;
             }
-            else if (ddltype.Text == "Select Invoice Type") 
+            else if (ddltype.Text == "Select Invoice Type")
             {
                 txtInvoicNo.Text = string.Empty;
             }
@@ -381,13 +428,24 @@ namespace BillSwap
 
         private string GenerateNONGSTInvoiceNo()
         {
-            Rinn.Open();
-            string invoice = "INVO-0002";
-            string query = "SELECT ISNULL(MAX(CAST(SUBSTRING(InvoiceNumber,10,LEN(InvoiceNumber))AS INT)),0) +1 FROM TBLSALEINVOICE";
-            SqlCommand cmd = new SqlCommand(query, Rinn);
-            int nxtnumber = Convert.ToInt32(cmd.ExecuteScalar());
-            invoice = "INVO-" + nxtnumber.ToString("D4");
-            Rinn.Close();
+            string invoice = "INV000002";
+            try
+            {
+                Rinn.Open();
+                string query = "SELECT ISNULL(MAX(CAST(SUBSTRING(InvoiceNumber,10,LEN(InvoiceNumber))AS INT)),0) +1 FROM TBLSALEINVOICE";
+                SqlCommand cmd = new SqlCommand(query, Rinn);
+                int nxtnumber = Convert.ToInt32(cmd.ExecuteScalar());
+                invoice = "INV0" + nxtnumber.ToString("D5");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error generating invoice number: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (Rinn.State == ConnectionState.Open)
+                    Rinn.Close();
+            }
             return invoice;
         }
 
@@ -395,13 +453,13 @@ namespace BillSwap
         {
             try
             {
-                string GETinv = "select ROW_NUMBER() over(order by SIID) as [S.No],SIID,InvoiceType as [Invoice Type],Quantity,Units,SalePrices as [Unit Price],salediscount as [Disc(%)],GSTTAX as [TAX(%)],Totalamt as [Net Price],AMTbefTax AS[Amount Before Tax] from tblSaleInvoice Where status = 1";
+                string GETinv = "select ROW_NUMBER() over(order by SIID) as [S.No],SIID,InvoiceType as [Invoice Type],ItemName,g.GrpName as [Products],s.Units,u.UnitName as [Units],SalePrices as [Unit Price],Quantity,AMTbefTax AS[Amount Before Tax],salediscount as [Disc (%)],GSTTAX as [TAX (%)],Totalamt as [Net Price] from tblSaleInvoice as s left join tblUnits as u on s.Units=u.UnitId left join tblGroup as g on g.GrpId=s.ItemName Where s.Status = 1 And s.CompId='" + comId + "'";
                 SqlCommand rr = new SqlCommand(GETinv, Rinn);
                 SqlDataAdapter da = new SqlDataAdapter(rr);
                 DataTable dt = new DataTable();
                 da.Fill(dt);
                 Getinvoice.DataSource = dt;
-                lbltotal.Text = "Total Invoice(s) : " + dt.Rows.Count.ToString();
+                lbltotal.Text = "Total Item(s) : " + dt.Rows.Count.ToString();
                 if (Getinvoice.Columns["Edit"] == null)
                 {
                     DataGridViewButtonColumn btnEdit = new DataGridViewButtonColumn();
@@ -421,10 +479,16 @@ namespace BillSwap
                     btnDelete.UseColumnTextForButtonValue = true;
                     Getinvoice.Columns.Add(btnDelete);
                 }
+                ShowInvoiceSummary();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (Rinn.State == ConnectionState.Open)
+                    Rinn.Close();
             }
         }
 
@@ -432,32 +496,67 @@ namespace BillSwap
         {
             if (e.RowIndex >= 0)
             {
-                int brandid = Convert.ToInt32(Getinvoice.Rows[e.RowIndex].Cells["BrandId"].Value);
+                int GETSIID = Convert.ToInt32(Getinvoice.Rows[e.RowIndex].Cells["SIID"].Value);
 
                 if (Getinvoice.Columns[e.ColumnIndex].Name == "Edit")
                 {
-                    //  LoadINVOICEDetails(Invoiceid);
+                    tabControl1.SelectedTab = tabPage1;
+                    GetProductDetails(GETSIID);
+                    btnadd.Text = "Update";
                 }
                 else if (Getinvoice.Columns[e.ColumnIndex].Name == "Delete")
                 {
-                    try
+                    DialogResult dr = MessageBox.Show("Are you sure you want to delete this product?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    if (dr == DialogResult.Yes)
                     {
+                        GetProductDetails(GETSIID);
+                        Rinn.Open();
+                        string query = "Update tblSaleInvoice Set Status='0' Where SIID = '" + GETSIID + "'";
+                        SqlCommand cmd = new SqlCommand(query, Rinn);
 
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
-                    finally
-                    {
-                        if (Rinn.State == ConnectionState.Open)
-                            Rinn.Close();
+                        cmd.ExecuteNonQuery();
+                        Rinn.Close();
+                        MessageBox.Show("Product deleted successfully!", "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        GetInvoiceDEtails();
                     }
                 }
             }
         }
 
-        private void btnadd_Click(object sender, EventArgs e)
+        private void GetProductDetails(int GETSIID)
+        {
+            try
+            {
+                Rinn.Open();
+                string query = "Select SIID,InvoiceType,InvoiceNumber,Quantity,Units,u.UnitName,Salediscount,GSTTAX,TotalAmt,SalePrices from tblSaleInvoice as s left join tblUnits as u on u.UnitId=s.Units Where s.Status=1 And s.CompId='" + comId + "' And SIID='" + GETSIID + "'";
+                SqlCommand cmd = new SqlCommand(query, Rinn);
+                SqlDataReader drt = cmd.ExecuteReader();
+                if (drt.Read())
+                {
+                    //ddltype.Text = drt["InvoiceType"].ToString();
+                    txtInvoicNo.Text = drt["InvoiceNumber"].ToString();
+                    txtquantity.Text = drt["Quantity"].ToString();
+                    ddlunit.SelectedValue = drt["Units"].ToString();
+                    txtdiscount.Text = drt["Salediscount"].ToString();
+                    txttax.Text = drt["GSTTAX"].ToString();
+                    txtsale.Text = drt["SalePrices"].ToString();
+                    txttotal.Text = drt["TotalAmt"].ToString();
+                }
+                drt.Close();
+                Rinn.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (Rinn.State == ConnectionState.Open)
+                    Rinn.Close();
+            }
+        }
+
+        private void btnadd_Click_1(object sender, EventArgs e)
         {
             try
             {
@@ -535,41 +634,45 @@ namespace BillSwap
                 }
                 else
                 {
-                    try
+                    if(btnadd.Text == "Add")
                     {
-                        string invoice = "select SIID,InvoiceNumber from tblSaleInvoice where status=1 and InvoiceNumber='" + txtInvoicNo.Text.Trim() + "'";
-                        SqlCommand cmd = new SqlCommand(invoice, Rinn);
-                        SqlDataAdapter da = new SqlDataAdapter(cmd);
-                        DataTable dt = new DataTable();
-                        da.Fill(dt);
-                        if (dt.Rows.Count > 0)
+                        try
                         {
-                            MessageBox.Show($"Invoice Already Exists..Please Change Invoice Number" + dt.Rows[0]["InvoiceNumber"].ToString(), "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            txtInvoicNo.Focus();
-                        }
-                        else
-                        {
+                            decimal qty = 0;
+                            decimal salep = 0;
+                            decimal.TryParse(txtquantity.Text, out qty);
+                            decimal.TryParse(txtsale.Text, out salep);
+
+                            decimal salful = qty * salep;
                             int billTo = cbCash.Checked ? 1 : 2;
                             Rinn.Open();
-                            string insert = "Insert into tblSaleInvoice (InvoiceType,InvoiceNumber,InvoiceDate,SupplyPlace,BillTo,CustomerName,ClientName,Contact,Address,GSTNumber,ItemName,Units,Quantity,SalePrices,GSTTAX,CreateDate,CreatedBy,Status,Salediscount,Totalamt,AMTbefTax) Values ('" + ddltype.Text.Trim() + "','" + txtInvoicNo.Text.Trim() + "',GETDATE(),'" + ddlstate.Text.Trim() + "','" + billTo + "','" + txtCustomer.Text.Trim() + "','" + ddlCustmer.Text.Trim() + "','" + txtContact.Text.Trim() + "','" + txtaddress.Text.Trim() + "','" + txtcustGSTIN.Text.Trim() + "','" + ddlitem.Text.Trim() + "','" + ddlunit.Text.Trim() + "','" + txtquantity.Text.Trim() + "','" + txtsale.Text.Trim() + "','" + txttax.Text.Trim() + "',GETDATE(),'OWNER','1','" + txtdiscount.Text.Trim() + "','" + txttotal.Text.Trim() + "','" + txtsale.Text.Trim() + "')";
+                            string insert = "Insert into tblSaleInvoice (InvoiceType,InvoiceNumber,InvoiceDate,SupplyPlace,BillTo,CustomerName,ClientName,Contact,Address,GSTNumber,ItemName,Units,Quantity,SalePrices,Salediscount,GSTTAX,TotalAmt,CompId,CreateDate,CreatedBy,AMTbefTax) Values ('" + ddltype.Text.Trim() + "','" + txtInvoicNo.Text.Trim() + "',GETDATE(),'" + ddlstate.SelectedValue + "','" + billTo + "','" + txtCustomer.Text.Trim() + "','" + ddlCustmer.SelectedValue + "','" + txtContact.Text.Trim() + "','" + txtaddress.Text.Trim() + "','" + txtcustGSTIN.Text.Trim() + "','" + ddlitem.SelectedValue + "','" + ddlunit.SelectedValue + "','" + qty + "','" + salep + "','" + txtdiscount.Text.Trim() + "','" + txttax.Text.Trim() + "','" + txttotal.Text.Trim() + "','" + comId + "',GETDATE(),'" + userName + "','" + salful + "')";
                             SqlCommand cmd2 = new SqlCommand(insert, Rinn);
                             int i = cmd2.ExecuteNonQuery();
                             Rinn.Close();
                             GetInvoiceDEtails();
+                            ShowInvoiceSummary();
+                            GetItemDDL();
                             if (i > 0)
                             {
-                                MessageBox.Show("Sale Invoice Recorded Saved Success", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                MessageBox.Show("Item Add Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                                 Empty();
                             }
                             else
                             {
-                                MessageBox.Show("Sale Invoice Recorded Not Saved", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                MessageBox.Show("Item not add samething wrong", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                             }
+
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         }
                     }
-                    catch (Exception ex)
+                    else
                     {
-                        MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("Update Function under working", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        btnadd.Text = "Add";
                     }
                 }
             }
@@ -582,6 +685,19 @@ namespace BillSwap
                 if (Rinn.State == ConnectionState.Open)
                     Rinn.Close();
             }
+        }
+
+        private void btncancel_Click(object sender, EventArgs e)
+        {
+            ddlitem.SelectedIndex = 0;
+            ddlunit.SelectedIndex = 0;
+            txtquantity.Text = string.Empty;
+            txtsale.Text = string.Empty;
+            txtdiscount.Text = string.Empty;
+            txttax.Text = string.Empty;
+            txtCess.Text = string.Empty;
+            txttotal.Text = string.Empty;
+            btnadd.Text = "Add";
         }
     }
 }
